@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#010102">
+  <title>Interactive Lab · Seif Walid</title>
+  <meta name="description" content="Interactive engineering lab: trigger simulated automation pipelines, inspect zsh workstation commands, and test the live Shopify InstaPay cart drawer.">
+  <meta name="author" content="Seif Walid">
+  <link rel="canonical" href="https://seifwalidfathe-bot.github.io/portfolio/lab.html">
+  <link rel="alternate" hreflang="en" href="https://seifwalidfathe-bot.github.io/portfolio/lab.html">
+  <link rel="alternate" hreflang="ar" href="https://seifwalidfathe-bot.github.io/portfolio/ar-lab.html">
+  <link rel="alternate" hreflang="x-default" href="https://seifwalidfathe-bot.github.io/portfolio/lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seifwalidfathe-bot.github.io/portfolio/lab.html">
+  <meta property="og:title" content="Interactive Lab · Seif Walid">
+  <meta property="og:description" content="Trigger live pipeline simulations, run terminal commands, and test the InstaPay Shopify cart drawer.">
+  <meta property="og:image" content="https://seifwalidfathe-bot.github.io/portfolio/seif_portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 width=%2232%22 height=%2232%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23010102%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2216%22 font-weight=%22700%22 fill=%22%235e6ad2%22>SW</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/base.css">
+</head>
+
+<body class="selection:bg-linear/30 selection:text-white min-h-screen flex flex-col justify-between pb-24 sm:pb-0">
+
+  <!-- COMMAND PALETTE MODAL (Cmd+K) -->
+  <div id="cmdPalette" onclick="if(event.target===this) toggleCmdPalette()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-surface-2 border border-hairline-strong rounded-xl shadow-2xl overflow-hidden">
+      <div class="flex items-center px-4 py-3 border-b border-hairline">
+        <svg class="w-4 h-4 text-ink-subtle mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <input id="cmdInput" type="text" placeholder="Type a command or jump to page..." class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-tertiary font-mono">
+        <span class="text-xs font-mono text-ink-tertiary border border-hairline px-1.5 py-0.5 rounded">ESC</span>
+      </div>
+      <div class="py-2 max-h-72 overflow-y-auto" id="cmdResults">
+        <button onclick="navigateTo('index.html')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">00. Overview &amp; Services</span>
+          <span class="text-ink-tertiary">index.html</span>
+        </button>
+        <button onclick="navigateTo('work.html')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">01. Production Projects (7)</span>
+          <span class="text-ink-tertiary">work.html</span>
+        </button>
+        <button onclick="launchCartDemoFromPalette()" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">02. Launch Live Cart &amp; InstaPay Demo</span>
+          <span class="text-emerald-400">#cart-demo</span>
+        </button>
+        <button onclick="navigateTo('#simulator')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">03. Live Automation Simulator</span>
+          <span class="text-ink-tertiary">#simulator</span>
+        </button>
+        <button onclick="navigateTo('#terminal')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">04. Interactive Shell Terminal</span>
+          <span class="text-ink-tertiary">#terminal</span>
+        </button>
+        <button onclick="navigateTo('architecture.html')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">05. Stack, Architecture &amp; Client Proof</span>
+          <span class="text-ink-tertiary">architecture.html</span>
+        </button>
+        <button onclick="navigateTo('contact.html')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">06. Project Scope Estimator &amp; Contact</span>
+          <span class="text-ink-tertiary">contact.html</span>
+        </button>
+        <button onclick="copyEmail()" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">07. Copy Direct Email</span>
+          <span class="text-ink-tertiary">seif.walid.fathe@gmail.com</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobileDrawer" onclick="if(event.target===this) toggleMobileDrawer()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-start justify-end transition-opacity duration-300">
+    <div class="w-4/5 max-w-xs h-full bg-surface-1 border-l border-hairline p-5 flex flex-col justify-between overflow-y-auto shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-hairline mb-5">
+          <div class="flex items-center space-x-2.5">
+            <img src="seif_avatar.jpg" alt="Seif Walid" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-hairline">
+            <div class="flex flex-col">
+              <span class="text-xs font-semibold text-ink">Seif Walid</span>
+              <span class="text-[10px] text-status-online font-mono">Available for Contracts</span>
+            </div>
+          </div>
+          <button onclick="toggleMobileDrawer()" class="w-10 h-10 rounded-lg bg-surface-2 border border-hairline text-ink-subtle hover:text-ink flex items-center justify-center text-sm" aria-label="Close menu">✕</button>
+        </div>
+
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="index.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Overview</span>
+            <span class="text-xs font-mono text-linear font-bold">01</span>
+          </a>
+          <a href="work.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Selected Work (7)</span>
+            <span class="text-xs font-mono text-linear font-bold">02</span>
+          </a>
+          <a href="lab.html" class="nav-link-active border border-hairline flex items-center justify-between p-3 rounded-lg text-ink min-h-[44px]">
+            <span>Interactive Lab</span>
+            <span class="text-xs font-mono text-linear font-bold">03</span>
+          </a>
+          <a href="architecture.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Stack &amp; Architecture</span>
+            <span class="text-xs font-mono text-linear font-bold">04</span>
+          </a>
+          <a href="contact.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Estimate &amp; Contact</span>
+            <span class="text-xs font-mono text-linear font-bold">05</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-hairline space-y-2.5">
+        <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" target="_blank" class="w-full p-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs flex items-center justify-center space-x-2 min-h-[44px] shadow-lg shadow-emerald-950/40">
+          <span>Chat on WhatsApp (Direct) ⚡</span>
+        </a>
+        <a href="ar-lab.html" class="w-full p-2.5 rounded-lg bg-surface-2 border border-hairline text-ink-muted text-xs flex items-center justify-center space-x-1 min-h-[44px]">
+          <span class="text-linear font-bold font-mono">AR</span>
+          <span>النسخة العربية (المختبر التفاعلي)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 w-full border-b border-hairline/80 bg-canvas/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <img src="seif_avatar.jpg" alt="Seif Walid" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-hairline group-hover:border-linear transition shadow-sm">
+        <div class="flex flex-col">
+          <span class="text-xs font-semibold text-ink tracking-tight">Seif Walid</span>
+          <span class="text-[10px] font-mono text-ink-subtle">Websites · Shopify &amp; E-Commerce · Systems</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-1 text-xs text-ink-subtle font-medium">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Overview</a>
+        <a href="work.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Work (7)</a>
+        <a href="lab.html" class="nav-link-active px-2.5 py-1.5 rounded-md border border-hairline text-ink transition">Lab</a>
+        <a href="architecture.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Architecture</a>
+        <a href="contact.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Estimate &amp; Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-2">
+        <a href="ar-lab.html" class="text-xs font-mono px-2.5 py-1.5 rounded border border-hairline bg-surface-1 text-ink-muted hover:border-linear hover:text-white transition flex items-center space-x-1" title="التبديل إلى النسخة العربية">
+          <span class="text-linear font-bold">AR</span>
+          <span class="hidden sm:inline">العربية</span>
+        </a>
+        <button onclick="toggleCmdPalette()" class="hidden sm:flex items-center space-x-1.5 px-2.5 py-1 rounded border border-hairline bg-surface-1 text-[11px] font-mono text-ink-subtle hover:border-hairline-strong hover:text-ink transition" title="Press Cmd+K">
+          <span class="text-[10px]">⌘</span><span>K</span>
+        </button>
+        <a href="https://github.com/seifwalidfathe-bot" target="_blank" rel="noopener noreferrer" class="hidden sm:flex text-xs font-mono px-3 py-1.5 rounded border border-hairline bg-surface-1 text-ink-muted hover:border-linear hover:text-white transition items-center space-x-1.5">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button onclick="toggleMobileDrawer()" class="md:hidden w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg border border-hairline bg-surface-2 text-ink flex items-center justify-center hover:border-linear transition" aria-label="Open mobile navigation">
+          <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- LIVE CART DRAWER LAUNCHER BANNER -->
+    <section class="py-6 px-4 sm:px-6 border-b border-hairline bg-surface-1/50">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-mono text-emerald-400 font-medium uppercase tracking-wider mb-1">Interactive Lab</div>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">Test Systems &amp; Storefronts Live</h1>
+          <p class="text-xs text-ink-subtle mt-1">Trigger pipeline telemetry, inspect shell commands, or open the Shopify InstaPay cart drawer.</p>
+        </div>
+        <button onclick="openCartDrawerDemo()" class="px-4 py-2.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 border border-emerald-500/30 text-xs font-mono font-medium transition min-h-[44px] flex items-center justify-center flex-shrink-0">
+          ⚡ Launch Cart &amp; InstaPay Drawer
+        </button>
+      </div>
+    </section>
+
+    <!-- AUTOMATION PIPELINE SIMULATOR -->
+    <section id="simulator" class="py-12 px-4 sm:px-6 border-b border-hairline bg-surface-1/40">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+          <div>
+            <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Live Telemetry</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Automation Pipeline Simulator</h2>
+            <p class="text-xs text-ink-subtle mt-1">Select an architecture to inspect simulated execution steps, payload transformation, and latency.</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button id="runSimBtn" onclick="runSimulation()" class="px-3.5 py-2 rounded bg-linear hover:bg-linear-hover text-white text-xs font-mono font-medium transition flex items-center space-x-2 min-h-[44px]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Trigger Pipeline</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipeline Selector Tabs -->
+        <div class="flex overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 space-x-2 border-b border-hairline mb-6 font-mono text-xs no-scrollbar">
+          <button onclick="setSimWorkflow('scraper')" id="tab-scraper" class="whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-hairline bg-surface-2 text-ink font-medium transition min-h-[44px] flex items-center">
+            01. B2B Headless Scraper
+          </button>
+          <button onclick="setSimWorkflow('bot')" id="tab-bot" class="whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink transition min-h-[44px] flex items-center">
+            02. WhatsApp / Telegram Bridge
+          </button>
+          <button onclick="setSimWorkflow('subpulse')" id="tab-subpulse" class="whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink transition min-h-[44px] flex items-center">
+            03. Subscription Alert Webhook
+          </button>
+        </div>
+
+        <!-- Simulator Visual Stage -->
+        <div class="craft-card rounded-xl p-5 sm:p-6 overflow-hidden">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-6 relative">
+            <div id="node-1" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
+              <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
+                <span>STEP 1</span>
+                <span id="node-1-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
+              </div>
+              <div id="node-1-title" class="text-xs font-semibold text-ink">Proxy Pool Warmup</div>
+              <div id="node-1-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">Rotating 4 residential nodes</div>
+            </div>
+            <div id="node-2" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
+              <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
+                <span>STEP 2</span>
+                <span id="node-2-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
+              </div>
+              <div id="node-2-title" class="text-xs font-semibold text-ink">Playwright Cluster</div>
+              <div id="node-2-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">Headless viewport extraction</div>
+            </div>
+            <div id="node-3" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
+              <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
+                <span>STEP 3</span>
+                <span id="node-3-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
+              </div>
+              <div id="node-3-title" class="text-xs font-semibold text-ink">Parser &amp; Deduplication</div>
+              <div id="node-3-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">JSON schema validation</div>
+            </div>
+            <div id="node-4" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
+              <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
+                <span>STEP 4</span>
+                <span id="node-4-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
+              </div>
+              <div id="node-4-title" class="text-xs font-semibold text-ink">Postgres Ingestion</div>
+              <div id="node-4-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">Indexed insert + webhook dispatch</div>
+            </div>
+          </div>
+
+          <div class="bg-canvas border border-hairline rounded-lg p-3 sm:p-4 font-mono text-xs">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-hairline text-[11px] text-ink-tertiary">
+              <span class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-status-online"></span>
+                <span>ENGINE STREAM // RUNNER v2.4</span>
+              </span>
+              <span id="simExecutionTime">Idle (Ready)</span>
+            </div>
+            <div id="simLogConsole" class="space-y-1 text-ink-muted min-h-[90px]">
+              <p class="text-ink-subtle">// Click "Trigger Pipeline" to execute this simulated workflow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SHELL TERMINAL -->
+    <section id="terminal" class="py-12 px-4 sm:px-6 border-b border-hairline bg-surface-1/60">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+          <div>
+            <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Developer Interface</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Interactive Shell Terminal</h2>
+            <p class="text-xs text-ink-subtle mt-1">Direct environment access. Run shell commands to inspect system configurations, dependencies, and contact points.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs text-ink-tertiary">
+            <span>Commands:</span>
+            <button onclick="runCommand('services')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">services</button>
+            <button onclick="runCommand('projects')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">projects</button>
+            <button onclick="runCommand('stack')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">stack</button>
+            <button onclick="runCommand('status')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">status</button>
+            <button onclick="runCommand('contact')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">contact</button>
+          </div>
+        </div>
+
+        <div class="bg-surface-1 border border-hairline rounded-xl overflow-hidden shadow-2xl font-mono text-xs">
+          <div class="px-4 py-2.5 bg-surface-2 border-b border-hairline flex items-center justify-between text-ink-subtle text-[11px]">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+              <span class="ml-2 text-ink">seif@workstation:~ (zsh)</span>
+            </div>
+            <span class="text-ink-tertiary">Type 'help' for available commands</span>
+          </div>
+
+          <div id="termOutput" class="p-4 sm:p-5 space-y-2 min-h-[200px] max-h-[380px] overflow-y-auto text-ink-muted">
+            <p class="text-ink-tertiary">Seif Walid Systems Terminal · v2.4.0</p>
+            <p class="text-ink-subtle">Type <span class="text-linear">help</span> to list commands, or use the quick chips above.</p>
+          </div>
+
+          <div class="px-4 py-3 bg-canvas border-t border-hairline flex items-center">
+            <span class="text-linear mr-2 font-bold">➜</span>
+            <span class="text-ink-subtle mr-2 font-medium">~</span>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help" class="w-full bg-transparent text-ink font-mono text-xs outline-none focus:ring-0">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-8 px-4 sm:px-6 bg-canvas border-t border-hairline font-mono text-xs" dir="ltr">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-3 text-ink-subtle">
+        <span class="text-ink font-semibold">Seif Walid</span>
+        <span class="text-hairline-strong">/</span>
+        <span>Systems &amp; Automation</span>
+        <span class="text-hairline-strong">·</span>
+        <span class="text-ink-tertiary">Cairo, Egypt © 2026</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-ink-subtle">
+        <a href="https://github.com/seifwalidfathe-bot" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/seif-w-fathe" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">LinkedIn</a>
+        <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">WhatsApp</a>
+        <a href="https://www.instagram.com/seif.w.fathe/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">Instagram</a>
+        <a href="architecture.html" class="text-linear hover:text-linear-hover transition ml-2">Next: Architecture →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE LIVE CART DRAWER & INSTAPAY DEMO -->
+  <div id="cartDrawerDemo" onclick="if(event.target===this) closeCartDrawerDemo()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-end sm:p-4">
+    <div class="w-full sm:max-w-md h-full sm:h-auto sm:max-h-[90vh] bg-surface-1 border border-hairline-strong sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-xs font-mono">
+      <div class="p-4 border-b border-hairline flex items-center justify-between bg-surface-2">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-status-online animate-pulse"></span>
+          <span class="text-sm font-semibold text-ink font-sans">Live Cart Drawer (Interactive Demo)</span>
+        </div>
+        <button onclick="closeCartDrawerDemo()" class="w-8 h-8 rounded-lg bg-surface-3 hover:bg-surface-4 text-ink flex items-center justify-center transition min-h-[32px]">✕</button>
+      </div>
+      <div class="px-4 py-2.5 bg-emerald-950/40 border-b border-emerald-900/40 text-emerald-300 text-[11px] flex items-center justify-between">
+        <span>Free shipping unlocked for orders over 1,000 EGP</span>
+        <span class="font-bold">100%</span>
+      </div>
+      <div id="cartDemoItemsBody" class="p-4 overflow-y-auto space-y-4 flex-1">
+        <div class="flex items-center gap-3 bg-surface-2 p-3 rounded-xl border border-hairline">
+          <div class="w-14 h-14 rounded-lg bg-surface-3 flex items-center justify-center text-xl flex-shrink-0">💍</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-semibold text-ink font-sans truncate">Shaghaf Classic Solitaire Ring (18K)</div>
+            <div class="text-[10px] text-ink-subtle">Size: 14 · Free Custom Engraving</div>
+            <div class="text-xs text-linear font-bold mt-1">1,450 EGP</div>
+          </div>
+          <div class="flex items-center border border-hairline rounded bg-surface-1 px-1 py-0.5 text-xs">
+            <button onclick="updateCartQty(-1)" aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center text-ink-subtle hover:text-ink transition">-</button>
+            <span id="cartDemoQty" class="text-ink font-bold px-2">1</span>
+            <button onclick="updateCartQty(1)" aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center text-ink-subtle hover:text-ink transition">+</button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl border border-dashed border-hairline-strong bg-surface-2/60 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base flex-shrink-0">🎁</span>
+            <div class="text-[11px] truncate">
+              <span class="text-ink font-sans font-medium">Velvet Gift Packaging</span>
+              <span class="text-ink-subtle block font-mono text-[10px]">+120 EGP only</span>
+            </div>
+          </div>
+          <button onclick="toggleUpsellDemo(this)" class="px-2.5 py-1 rounded bg-surface-3 hover:bg-surface-4 text-ink text-[10px] font-medium border border-hairline flex-shrink-0 transition">+ Add to Cart</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-ink-subtle pt-2">
+          <div class="p-2 rounded bg-surface-2 border border-hairline">⚡ 1-Tap Order</div>
+          <div class="p-2 rounded bg-surface-2 border border-hairline">🔒 Secure Checkout</div>
+          <div class="p-2 rounded bg-surface-2 border border-hairline">📦 Inspect on Delivery</div>
+        </div>
+      </div>
+      <div id="cartDemoSuccessState" class="hidden p-6 flex-col items-center justify-center text-center space-y-4 flex-1">
+        <div class="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl shadow-xl shadow-emerald-950/40 animate-bounce">✓</div>
+        <div>
+          <div class="text-base font-semibold text-ink font-sans" id="cartSuccessTitle">Order Simulated Successfully!</div>
+          <p class="text-xs text-ink-muted mt-1 leading-relaxed font-sans" id="cartSuccessDesc">
+            On your live store: the customer completes purchase in seconds without checkout redirect friction. Webhooks instantly dispatch WhatsApp alerts and sync order rows.
+          </p>
+        </div>
+        <div class="w-full pt-3 border-t border-hairline flex flex-col gap-2">
+          <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20tested%20your%20Cart%20Drawer%20and%20want%20this%20custom%20checkout%20for%20my%20store" target="_blank" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-center transition min-h-[44px] flex items-center justify-center">
+            Build This Cart Drawer for My Store ⚡
+          </a>
+          <button onclick="resetCartDrawerDemo()" class="w-full py-2 rounded-lg bg-surface-2 border border-hairline text-ink-subtle hover:text-ink transition text-[11px]">Try Again</button>
+        </div>
+      </div>
+      <div id="cartDemoFooter" class="p-4 border-t border-hairline bg-surface-2 space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-ink-subtle">Order Total:</span>
+          <span id="cartDemoTotal" class="text-base font-bold text-ink font-sans">1,450 EGP</span>
+        </div>
+        <button onclick="triggerDemoSuccess('InstaPay')" class="w-full py-3 px-4 rounded-xl bg-[#592d8e] hover:bg-[#6c37ad] text-white font-medium flex items-center justify-between shadow-lg shadow-purple-950/40 transition min-h-[46px]">
+          <span class="flex items-center space-x-2"><span>⚡</span><span class="font-sans font-semibold">Instant InstaPay Order</span></span>
+          <span class="text-[11px] opacity-90 font-mono">No card entry needed →</span>
+        </button>
+        <button onclick="triggerDemoSuccess('Mobile Wallet')" class="w-full py-2.5 px-4 rounded-xl bg-surface-3 hover:bg-surface-4 text-ink border border-hairline font-medium flex items-center justify-between transition min-h-[44px]">
+          <span class="flex items-center space-x-2"><span>📱</span><span class="font-sans">Vodafone Cash &amp; Mobile Wallets</span></span>
+          <span class="text-[10px] text-ink-subtle font-mono">Fast confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-50 px-4 py-2.5 rounded-lg border border-hairline-strong bg-surface-2 text-ink font-mono text-xs shadow-2xl hidden items-center space-x-2 transition-all transform duration-200">
+    <span class="w-2 h-2 rounded-full bg-status-online"></span>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <!-- STICKY MOBILE ACTION BAR -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-surface-1/95 backdrop-blur-md border-t border-hairline p-2.5 px-4 flex items-center justify-between gap-2.5 shadow-2xl pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+    <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" target="_blank" class="flex-1 min-h-[46px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs flex items-center justify-center space-x-2 shadow-md shadow-emerald-950/40">
+      <span>Chat on WhatsApp (Direct) ⚡</span>
+    </a>
+    <a href="tel:+201096711601" class="min-h-[46px] px-3.5 rounded-lg bg-surface-2 border border-hairline text-ink text-xs flex items-center justify-center font-mono" title="Call Direct">
+      <svg class="w-4 h-4 text-ink-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+    </a>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

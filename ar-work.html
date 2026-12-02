@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#010102">
+  <title>سابقة الأعمال والمشاريع · سيف وليد</title>
+  <meta name="description" content="سابقة أعمال سيف وليد: متجر شغف شوبيفاي OS 2.0، منصة Stampee للولاء، منصة د. آية درغام، SubPulse SaaS، وأدوات الأوتوميشن.">
+  <meta name="author" content="سيف وليد">
+  <link rel="canonical" href="https://seifwalidfathe-bot.github.io/portfolio/ar-work.html">
+  <link rel="alternate" hreflang="ar" href="https://seifwalidfathe-bot.github.io/portfolio/ar-work.html">
+  <link rel="alternate" hreflang="en" href="https://seifwalidfathe-bot.github.io/portfolio/work.html">
+  <link rel="alternate" hreflang="x-default" href="https://seifwalidfathe-bot.github.io/portfolio/work.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seifwalidfathe-bot.github.io/portfolio/ar-work.html">
+  <meta property="og:title" content="سابقة الأعمال والمشاريع · سيف وليد">
+  <meta property="og:description" content="7 أنظمة ومشاريع شغالة في الإنتاج: شوبيفاي، مواقع طبية، SaaS، وأوتوميشن.">
+  <meta property="og:image" content="https://seifwalidfathe-bot.github.io/portfolio/project_shaghaf_shopify.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 width=%2232%22 height=%2232%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23010102%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2216%22 font-weight=%22700%22 fill=%22%235e6ad2%22>SW</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/base.css">
+</head>
+
+<body class="selection:bg-linear/30 selection:text-white min-h-screen flex flex-col justify-between pb-24 sm:pb-0">
+
+  <!-- COMMAND PALETTE MODAL (Cmd+K) -->
+  <div id="cmdPalette" onclick="if(event.target===this) toggleCmdPalette()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-surface-2 border border-hairline-strong rounded-xl shadow-2xl overflow-hidden">
+      <div class="flex items-center px-4 py-3 border-b border-hairline">
+        <svg class="w-4 h-4 text-ink-subtle ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <input id="cmdInput" type="text" placeholder="اكتب أمر أو اختار صفحة تروحها علطول..." class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-tertiary">
+        <span class="text-xs font-mono text-ink-tertiary border border-hairline px-1.5 py-0.5 rounded">ESC</span>
+      </div>
+      <div class="py-2 max-h-72 overflow-y-auto" id="cmdResults">
+        <button onclick="navigateTo('ar.html')" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">00. الرئيسية والخدمات</span>
+          <span class="text-ink-tertiary">ar.html</span>
+        </button>
+        <button onclick="navigateTo('ar-work.html')" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">01. شغل ومشاريع الإنتاج (7)</span>
+          <span class="text-ink-tertiary">ar-work.html</span>
+        </button>
+        <button onclick="launchCartDemoFromPalette()" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">02. جرب سلة شوبيفاي ودفع InstaPay لايف</span>
+          <span class="text-emerald-400">#cart-demo</span>
+        </button>
+        <button onclick="navigateTo('ar-lab.html')" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">03. المختبر التفاعلي (المحاكي والتيرمينال)</span>
+          <span class="text-ink-tertiary">ar-lab.html</span>
+        </button>
+        <button onclick="navigateTo('ar-architecture.html')" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">04. المعمارية، العدة، وتجارب العملاء</span>
+          <span class="text-ink-tertiary">ar-architecture.html</span>
+        </button>
+        <button onclick="navigateTo('ar-contact.html')" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">05. حاسبة المشروع والتواصل</span>
+          <span class="text-ink-tertiary">ar-contact.html</span>
+        </button>
+        <button onclick="copyEmail()" class="cmd-item w-full px-4 py-2.5 text-right text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">06. انسخ إيميلي</span>
+          <span class="text-ink-tertiary">seif.walid.fathe@gmail.com</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobileDrawer" onclick="if(event.target===this) toggleMobileDrawer()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-start justify-end transition-opacity duration-300">
+    <div class="w-4/5 max-w-xs h-full bg-surface-1 border-r border-hairline p-5 flex flex-col justify-between overflow-y-auto shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-hairline mb-5">
+          <div class="flex items-center space-x-2.5 space-x-reverse">
+            <img src="seif_avatar.jpg" alt="سيف وليد" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-hairline">
+            <div class="flex flex-col">
+              <span class="text-xs font-semibold text-ink">سيف وليد</span>
+              <span class="text-[10px] text-status-online font-mono">متاح للتعاقد الآن</span>
+            </div>
+          </div>
+          <button onclick="toggleMobileDrawer()" class="w-10 h-10 rounded-lg bg-surface-2 border border-hairline text-ink-subtle hover:text-ink flex items-center justify-center text-sm" aria-label="إغلاق القائمة">✕</button>
+        </div>
+
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="ar.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>الرئيسية</span>
+            <span class="text-xs font-mono text-linear font-bold">01</span>
+          </a>
+          <a href="ar-work.html" class="nav-link-active border border-hairline flex items-center justify-between p-3 rounded-lg text-ink min-h-[44px]">
+            <span>المشاريع (7)</span>
+            <span class="text-xs font-mono text-linear font-bold">02</span>
+          </a>
+          <a href="ar-lab.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>المختبر التفاعلي</span>
+            <span class="text-xs font-mono text-linear font-bold">03</span>
+          </a>
+          <a href="ar-architecture.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>المعمارية والضمان</span>
+            <span class="text-xs font-mono text-linear font-bold">04</span>
+          </a>
+          <a href="ar-contact.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>احسب مشروعك وتواصل</span>
+            <span class="text-xs font-mono text-linear font-bold">05</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-hairline space-y-2.5">
+        <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20شفت%20البورتفوليو%20وعاوز%20استفسر%20عن%20شغل" target="_blank" class="w-full p-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs flex items-center justify-center space-x-2 space-x-reverse min-h-[44px] shadow-lg shadow-emerald-950/40">
+          <span>تواصل واتساب مباشر ⚡</span>
+        </a>
+        <a href="work.html" class="w-full p-2.5 rounded-lg bg-surface-2 border border-hairline text-ink-muted text-xs flex items-center justify-center space-x-1 space-x-reverse min-h-[44px]">
+          <span class="text-linear font-bold font-mono">EN</span>
+          <span>English Version (Work)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 w-full border-b border-hairline/80 bg-canvas/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="ar.html" class="flex items-center space-x-3 space-x-reverse group">
+        <img src="seif_avatar.jpg" alt="سيف وليد" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-hairline group-hover:border-linear transition shadow-sm">
+        <div class="flex flex-col">
+          <span class="text-xs font-semibold text-ink tracking-tight">سيف وليد</span>
+          <span class="text-[10px] font-mono text-ink-subtle">مواقع ويب · شوبيفاي · أنظمة أوتوميشن</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-1 space-x-reverse text-xs text-ink-subtle font-medium">
+        <a href="ar.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">الرئيسية</a>
+        <a href="ar-work.html" class="nav-link-active px-2.5 py-1.5 rounded-md border border-hairline text-ink transition">المشاريع (7)</a>
+        <a href="ar-lab.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">المختبر</a>
+        <a href="ar-architecture.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">المعمارية</a>
+        <a href="ar-contact.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">احسب مشروعك وتواصل</a>
+      </nav>
+
+      <div class="flex items-center space-x-2 space-x-reverse">
+        <a href="work.html" class="text-xs font-mono px-2.5 py-1.5 rounded border border-hairline bg-surface-1 text-ink-muted hover:border-linear hover:text-white transition flex items-center space-x-1 space-x-reverse" title="Switch to English">
+          <span class="text-linear font-bold">EN</span>
+          <span class="hidden sm:inline">English</span>
+        </a>
+        <button onclick="toggleCmdPalette()" class="hidden sm:flex items-center space-x-1.5 space-x-reverse px-2.5 py-1 rounded border border-hairline bg-surface-1 text-[11px] font-mono text-ink-subtle hover:border-hairline-strong hover:text-ink transition" title="اضغط Cmd+K">
+          <span class="text-[10px]">⌘</span><span>K</span>
+        </button>
+        <a href="https://github.com/seifwalidfathe-bot" target="_blank" rel="noopener noreferrer" class="hidden sm:flex text-xs font-mono px-3 py-1.5 rounded border border-hairline bg-surface-1 text-ink-muted hover:border-linear hover:text-white transition items-center space-x-1.5 space-x-reverse">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button onclick="toggleMobileDrawer()" class="md:hidden w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg border border-hairline bg-surface-2 text-ink flex items-center justify-center hover:border-linear transition" aria-label="فتح القائمة">
+          <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section id="projects" class="section-compact-top px-4 sm:px-6 border-b border-hairline">
+      <div class="max-w-5xl mx-auto">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+          <div>
+            <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">الشغل الحقيقي في السوق</div>
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">مشاريع وأنظمة شغالة في الإنتاج</h1>
+            <p class="text-xs text-ink-subtle mt-1">مش مجرد أفكار، دي أنظمة شغالة ومبنية بهندسة دفاعية وبتجيب أرقام وبيزنس حقيقي.</p>
+          </div>
+
+          <div class="flex overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap gap-2 font-mono text-xs no-scrollbar">
+            <button onclick="filterProjects('all')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-hairline bg-surface-2 text-ink min-h-[44px] flex items-center" data-filter="all">الكل (7)</button>
+            <button onclick="filterProjects('ecommerce')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="ecommerce">شوبيفاي ومتاجر إلكترونية</button>
+            <button onclick="filterProjects('websites')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="websites">مواقع وبورتفوليو</button>
+            <button onclick="filterProjects('saas')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="saas">SaaS ومنصات</button>
+            <button onclick="filterProjects('automation')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="automation">أوتوميشن وسكرابرز</button>
+          </div>
+        </div>
+
+        <!-- 2-Column Compact Project Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="projectsList">
+
+          <!-- Project 00: Shaghaf Store Egypt -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between" data-category="ecommerce websites">
+            <div>
+              <div class="project-thumb bg-surface-2 border-b border-hairline">
+                <img src="project_shaghaf_shopify.png" alt="متجر شغف للمجوهرات المصرية ثيم شوبيفاي ودرج السلة السريع" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+              <div class="p-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-emerald-400">ثيم شوبيفاي OS 2.0</span>
+                  <span>Pure Liquid · دفع محلي مصر</span>
+                </div>
+                <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">متجر شغف: ثيم شوبيفاي للمجوهرات</h2>
+                <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                  ثيم شوبيفاي مصري سريع بـ Cart Drawer منزلق ودفع فوري InstaPay وكاش بدون تطبيقات تبطأ المتجر.
+                </p>
+                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">إتمام الشراء</div>
+                    <div class="text-[11px] font-semibold text-emerald-400">+28% زيادة</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">فتح السلة</div>
+                    <div class="text-[11px] font-semibold text-ink">&lt; 1 ثانية</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">اشتراكات</div>
+                    <div class="text-[11px] font-semibold text-linear">0 تطبيقات</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">⚡ 98/100 لايتهاوس</span>
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">InstaPay ومحافظ كاش</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs bg-surface-1/50">
+              <button onclick="openCartDrawerDemo()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 border border-emerald-500/30 font-medium transition min-h-[44px] flex items-center">
+                ⚡ جرب السلة لايف
+              </button>
+              <a href="shaghaf/" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>المتجر كامل</span><span>↖</span>
+              </a>
+              <a href="https://github.com/seifwalidfathe-bot/shaghaf-store-shopify" target="_blank" rel="noopener noreferrer" class="text-ink-subtle hover:text-ink flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>GitHub</span><span>↖</span>
+              </a>
+              <button onclick="openProjectModal('shaghaf')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية</button>
+            </div>
+          </article>
+
+          <!-- Project 0: Stampee Loyalty Platform -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between" data-category="saas websites">
+            <div>
+              <div class="project-thumb bg-surface-2 border-b border-hairline">
+                <img src="project_stampee_loyalty.png" alt="منصة ستامبي لكروت الولاء الرقمية" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+              <div class="p-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-rose-400">منصة ولاء تجارية</span>
+                  <span>Apple &amp; Google Wallet</span>
+                </div>
+                <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">Stampee: كروت الولاء وماكينة الكاشير</h2>
+                <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                  كروت ولاء رقمية لمحفظة Apple و Google Wallet تلغي الكروت الورقية وترجع الزبون بإشعارات فورية.
+                </p>
+                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">عودة الزبائن</div>
+                    <div class="text-[11px] font-semibold text-rose-400">+42% تكرار</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">مصاريف ورق</div>
+                    <div class="text-[11px] font-semibold text-ink">0 جنيه</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">سرعة الختم</div>
+                    <div class="text-[11px] font-semibold text-linear">&lt; 3 ثواني</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">بدون تحميل تطبيق</span>
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">حماية HMAC</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs bg-surface-1/50">
+              <a href="https://github.com/seifwalidfathe-bot/stampee-loyalty" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>الريبو على GitHub</span><span>↖</span>
+              </a>
+              <button onclick="openProjectModal('stampee')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية والحماية</button>
+            </div>
+          </article>
+
+          <!-- Project 1: Google Maps Lead Scraper Kit -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between" data-category="scraping automation">
+            <div>
+              <div class="project-thumb bg-surface-2 border-b border-hairline">
+                <img src="project1_scraping_automation.png" alt="أداة كشط عملاء Google Maps" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+              <div class="p-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">أوتوميشن مبيعات B2B</span>
+                  <span>سحب وتصفية تلقائياً</span>
+                </div>
+                <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">أداة كشط وسحب عملاء Google Maps</h2>
+                <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                  أداة لسحب وتصفية آلاف جهات اتصال الشركات أسبوعياً وتصديرها مباشرة لشيتات بدون مجهود يدوي.
+                </p>
+                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">داتا أسبوعياً</div>
+                    <div class="text-[11px] font-semibold text-linear">+10,000 شركة</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">وقت موفر</div>
+                    <div class="text-[11px] font-semibold text-ink">15+ ساعة/أسبوع</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">نظافة الداتا</div>
+                    <div class="text-[11px] font-semibold text-emerald-400">100% جاهزة</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">تخطي حظر الـ IP</span>
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">تصدير لشيتات وإكسيل</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs bg-surface-1/50">
+              <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20عاوز%20أشوف%20ديمو%20لايف%20لأداة%20سحب%20عملاء%20Google%20Maps" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>اطلب ديمو لايف</span><span>↖</span>
+              </a>
+              <button onclick="openProjectModal('scraper')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية والحماية</button>
+            </div>
+          </article>
+
+          <!-- Project 2: SubPulse SaaS Hub -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between" data-category="saas">
+            <div>
+              <div class="project-thumb bg-surface-2 border-b border-hairline">
+                <img src="project2_nextjs_saas_dashboard.png" alt="لوحة تحكم SubPulse SaaS" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+              <div class="p-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">منصة SaaS للمصاريف</span>
+                  <span>Next.js · تنبيهات تجديد</span>
+                </div>
+                <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">SubPulse: تتبع اشتراكات ومصاريف الـ SaaS</h2>
+                <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                  لوحة مالية تتبع تجديدات البطاقات البنكية وتبعت تنبيهات على تيليجرام وسلاك قبل الخصم بـ 72 ساعة.
+                </p>
+                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">الميزانية</div>
+                    <div class="text-[11px] font-semibold text-emerald-400">منع الهدر</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">وقت التنبيه</div>
+                    <div class="text-[11px] font-semibold text-ink">قبل 72 ساعة</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">القنوات</div>
+                    <div class="text-[11px] font-semibold text-linear">TG &amp; Slack</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">تحميل &lt;150ms</span>
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">عزل بيانات RLS</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs bg-surface-1/50">
+              <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20عاوز%20أشوف%20ديمو%20منصة%20SubPulse%20لمتابعة%20الاشتراكات" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>اطلب ديمو لايف</span><span>↖</span>
+              </a>
+              <button onclick="openProjectModal('subpulse')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية والحماية</button>
+            </div>
+          </article>
+
+          <!-- Project 3: Dr. Aya Dergham Clinic Platform -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between" data-category="websites saas automation">
+            <div>
+              <div class="project-thumb bg-surface-2 border-b border-hairline">
+                <img src="project_dr_aya.jpg" alt="منصة د. آية درغام الطبية" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+              <div class="p-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">منصة حجوزات طبية</span>
+                  <span>تتبع مصدر الإعلان</span>
+                </div>
+                <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">منصة د. آية درغام: الحجوزات الطبية</h2>
+                <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                  صفحة عيادة سريعة تحول زوار إعلانات إنستجرام لحجوزات مؤكدة على واتساب العيادة بالإجراء المطلوب.
+                </p>
+                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">زوار الإعلانات</div>
+                    <div class="text-[11px] font-semibold text-emerald-400">0% تسريب</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">السرعة</div>
+                    <div class="text-[11px] font-semibold text-ink">100/100</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">التوجيه</div>
+                    <div class="text-[11px] font-semibold text-linear">واتساب فوري</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Core Web Vitals 100</span>
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">تسجيل أوتوماتيك</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs bg-surface-1/50">
+              <a href="dr-aya/" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>موقع العيادة لايف</span><span>↖</span>
+              </a>
+              <button onclick="openProjectModal('draya')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية والحماية</button>
+            </div>
+          </article>
+
+          <!-- Project 4: AETHER 3D Storefront -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between" data-category="ecommerce websites saas">
+            <div>
+              <div class="project-thumb bg-surface-2 border-b border-hairline">
+                <img src="project3_shopify_ecommerce_store.png" alt="متجر AETHER 3D التجاري" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+              <div class="p-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">تجارة إلكترونية 3D</span>
+                  <span>معاينة 360° للمنتجات</span>
+                </div>
+                <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">AETHER™: متجر إلكتروني فاخر 3D</h2>
+                <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                  متجر 3D تفاعلي يتيح فحص المنتجات بزوايا 360° بخامات واقعية وصوت تفاعلي لرفع ثقة المشتري.
+                </p>
+                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">وقت التصفح</div>
+                    <div class="text-[11px] font-semibold text-linear">3x أطول</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">الثقة</div>
+                    <div class="text-[11px] font-semibold text-ink">معاينة 360°</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-ink-subtle">السلاسة</div>
+                    <div class="text-[11px] font-semibold text-emerald-400">60fps ثابتة</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Three.js WebGL</span>
+                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">خامات PBR واقعية</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs bg-surface-1/50">
+              <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20عاوز%20أعاين%20متجر%20AETHER%203D%20التفاعلي" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                <span>اطلب معاينة 3D لايف</span><span>↖</span>
+              </a>
+              <button onclick="openProjectModal('aether')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية والحماية</button>
+            </div>
+          </article>
+
+          <!-- Project 5: Virtual Fitting Room AI -->
+          <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline flex flex-col justify-between md:col-span-2" data-category="automation">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
+              <div class="md:col-span-7 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-subtle mb-2">
+                    <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">ذكاء اصطناعي لبراندات الملابس</span>
+                    <span>معاينة المقاسات لخفض المرتجعات</span>
+                  </div>
+                  <h2 class="text-lg font-semibold text-ink tracking-tight mb-1.5">غرفة القياس الافتراضية بالـ AI</h2>
+                  <p class="text-xs text-ink-muted leading-relaxed mb-3">
+                    محرك ذكاء اصطناعي يعاين اللبس على جسم المتسوق في 4 ثواني لخفض نسبة استبدال المقاسات والمرتجعات.
+                  </p>
+                  <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono mb-3 text-xs">
+                    <div>
+                      <div class="text-[10px] text-ink-subtle">المرتجعات</div>
+                      <div class="text-[11px] font-semibold text-emerald-400">خفض 35%</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] text-ink-subtle">المعاينة</div>
+                      <div class="text-[11px] font-semibold text-ink">&lt; 4 ثواني</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] text-ink-subtle">قيمة الطلب</div>
+                      <div class="text-[11px] font-semibold text-linear">رفع الـ AOV</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-ink-subtle">
+                    <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">تحديد نقاط الجسم OpenPose</span>
+                    <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">طوابير معالجة Celery</span>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-hairline flex flex-wrap items-center gap-2 font-mono text-xs">
+                  <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20مهتم%20بغرفة%20القياس%20الافتراضية%20بالـ%20AI" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 space-x-reverse px-2 py-1.5 min-h-[44px]">
+                    <span>اطلب ديمو الذكاء الاصطناعي</span><span>↖</span>
+                  </a>
+                  <button onclick="openProjectModal('fitting')" class="text-ink-subtle hover:text-ink px-2 py-1.5 min-h-[44px]">المعمارية والحماية</button>
+                </div>
+              </div>
+              <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-r border-hairline overflow-hidden flex items-center justify-center p-2">
+                <img src="project_fitting_room.webp" alt="غرفة القياس الافتراضية بالذكاء الاصطناعي" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Bottom Action Strip -->
+        <div class="mt-8 p-4 rounded-xl border border-hairline bg-surface-1 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div class="text-ink-muted">عاوز تجرب محاكي الأوتوميشن أو تحسب مواصفات وموعد تسليم مشروعك؟</div>
+          <div class="flex flex-wrap items-center gap-2 font-mono">
+            <a href="ar-lab.html" class="px-3.5 py-2 rounded-lg bg-surface-2 border border-hairline hover:border-linear text-ink transition min-h-[44px] flex items-center">افتح المختبر التفاعلي ←</a>
+            <a href="ar-contact.html" class="px-3.5 py-2 rounded-lg bg-linear hover:bg-linear-hover text-white font-medium transition min-h-[44px] flex items-center">حاسبة المشروع ←</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (English per user request) -->
+  <footer class="py-8 px-4 sm:px-6 bg-canvas border-t border-hairline font-mono text-xs" dir="ltr">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-3 text-ink-subtle">
+        <span class="text-ink font-semibold">Seif Walid</span>
+        <span class="text-hairline-strong">/</span>
+        <span>Systems &amp; Automation</span>
+        <span class="text-hairline-strong">·</span>
+        <span class="text-ink-tertiary">Cairo, Egypt © 2026</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-ink-subtle">
+        <a href="https://github.com/seifwalidfathe-bot" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/seif-w-fathe" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">LinkedIn</a>
+        <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">WhatsApp</a>
+        <a href="https://www.instagram.com/seif.w.fathe/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">Instagram</a>
+        <a href="ar-lab.html" class="text-linear hover:text-linear-hover transition ml-2">Next: Lab →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE LIVE CART DRAWER & INSTAPAY DEMO -->
+  <div id="cartDrawerDemo" onclick="if(event.target===this) closeCartDrawerDemo()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-end sm:p-4">
+    <div class="w-full sm:max-w-md h-full sm:h-auto sm:max-h-[90vh] bg-surface-1 border border-hairline-strong sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-xs font-mono">
+      <div class="p-4 border-b border-hairline flex items-center justify-between bg-surface-2">
+        <div class="flex items-center space-x-2 space-x-reverse">
+          <span class="w-2.5 h-2.5 rounded-full bg-status-online animate-pulse"></span>
+          <span class="text-sm font-semibold text-ink font-sans">درج السلة المباشر (Live Cart Drawer)</span>
+        </div>
+        <button onclick="closeCartDrawerDemo()" class="w-8 h-8 rounded-lg bg-surface-3 hover:bg-surface-4 text-ink flex items-center justify-center transition min-h-[32px]">✕</button>
+      </div>
+      <div class="px-4 py-2.5 bg-emerald-950/40 border-b border-emerald-900/40 text-emerald-300 text-[11px] flex items-center justify-between">
+        <span>مبروك! شحن مجاني للطلبات فوق 1,000 جنيه</span>
+        <span class="font-bold">100%</span>
+      </div>
+      <div id="cartDemoItemsBody" class="p-4 overflow-y-auto space-y-4 flex-1">
+        <div class="flex items-center gap-3 bg-surface-2 p-3 rounded-xl border border-hairline">
+          <div class="w-14 h-14 rounded-lg bg-surface-3 flex items-center justify-center text-xl flex-shrink-0">💍</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-semibold text-ink font-sans truncate">خاتم سوليتير شغف كلاسيك (عيار 18)</div>
+            <div class="text-[10px] text-ink-subtle">المقاس: 14 · نحت اسم مجاني</div>
+            <div class="text-xs text-linear font-bold mt-1">1,450 ج.م</div>
+          </div>
+          <div class="flex items-center border border-hairline rounded bg-surface-1 px-1 py-0.5 text-xs">
+            <button onclick="updateCartQty(-1)" aria-label="تقليل الكمية" class="w-7 h-7 flex items-center justify-center text-ink-subtle hover:text-ink transition">-</button>
+            <span id="cartDemoQty" class="text-ink font-bold px-2">1</span>
+            <button onclick="updateCartQty(1)" aria-label="زيادة الكمية" class="w-7 h-7 flex items-center justify-center text-ink-subtle hover:text-ink transition">+</button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl border border-dashed border-hairline-strong bg-surface-2/60 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base flex-shrink-0">🎁</span>
+            <div class="text-[11px] truncate">
+              <span class="text-ink font-sans font-medium">علبة هدايا مخمل فاخرة</span>
+              <span class="text-ink-subtle block font-mono text-[10px]">+120 ج.م فقط</span>
+            </div>
+          </div>
+          <button onclick="toggleUpsellDemo(this)" class="px-2.5 py-1 rounded bg-surface-3 hover:bg-surface-4 text-ink text-[10px] font-medium border border-hairline flex-shrink-0 transition">+ إضافة للسلة</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-ink-subtle pt-2">
+          <div class="p-2 rounded bg-surface-2 border border-hairline">⚡ طلب بضغطة</div>
+          <div class="p-2 rounded bg-surface-2 border border-hairline">🔒 دفع آمن</div>
+          <div class="p-2 rounded bg-surface-2 border border-hairline">📦 معاينة عند الاستلام</div>
+        </div>
+      </div>
+      <div id="cartDemoSuccessState" class="hidden p-6 flex-col items-center justify-center text-center space-y-4 flex-1">
+        <div class="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl shadow-xl shadow-emerald-950/40 animate-bounce">✓</div>
+        <div>
+          <div class="text-base font-semibold text-ink font-sans" id="cartSuccessTitle">تم تجربة الطلب بنجاح!</div>
+          <p class="text-xs text-ink-muted mt-1 leading-relaxed font-sans" id="cartSuccessDesc">
+            في متجرك الحقيقي: الزبون بيكمل الطلب في ثواني بدون تعقيد صفحات الشيك أوت، والـ Webhook بيسجل الطلب ويبعتلك تنبيه واتساب لحظياً.
+          </p>
+        </div>
+        <div class="w-full pt-3 border-t border-hairline flex flex-col gap-2">
+          <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20جربت%20سلة%20الدفع%20الفورية%20وعاوز%20زيها%20لمتجري" target="_blank" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-center transition min-h-[44px] flex items-center justify-center">
+            اطلب نفس السلة لمتجرك دلوقتي ⚡
+          </a>
+          <button onclick="resetCartDrawerDemo()" class="w-full py-2 rounded-lg bg-surface-2 border border-hairline text-ink-subtle hover:text-ink transition text-[11px]">جرب تاني</button>
+        </div>
+      </div>
+      <div id="cartDemoFooter" class="p-4 border-t border-hairline bg-surface-2 space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-ink-subtle">الإجمالي:</span>
+          <span id="cartDemoTotal" class="text-base font-bold text-ink font-sans">1,450 ج.م</span>
+        </div>
+        <button onclick="triggerDemoSuccess('InstaPay')" class="w-full py-3 px-4 rounded-xl bg-[#592d8e] hover:bg-[#6c37ad] text-white font-medium flex items-center justify-between shadow-lg shadow-purple-950/40 transition min-h-[46px]">
+          <span class="flex items-center space-x-2 space-x-reverse"><span>⚡</span><span class="font-sans font-semibold">طلب فوري عبر InstaPay</span></span>
+          <span class="text-[11px] opacity-90 font-mono">بدون كارت بنكي ←</span>
+        </button>
+        <button onclick="triggerDemoSuccess('محفظة كاش')" class="w-full py-2.5 px-4 rounded-xl bg-surface-3 hover:bg-surface-4 text-ink border border-hairline font-medium flex items-center justify-between transition min-h-[44px]">
+          <span class="flex items-center space-x-2 space-x-reverse"><span>📱</span><span class="font-sans">فودافون كاش ومحافظ الموبايل</span></span>
+          <span class="text-[10px] text-ink-subtle font-mono">تأكيد سريع</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="projectModal" onclick="if(event.target===this) closeProjectModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-surface-2 border border-hairline-strong rounded-xl shadow-2xl p-6 font-mono text-xs">
+      <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+        <h3 id="modalTitle" class="text-sm font-semibold text-ink">المخطط المعماري</h3>
+        <button onclick="closeProjectModal()" class="text-ink-subtle hover:text-ink">✕ إغلاق</button>
+      </div>
+      <div id="modalContent" class="text-ink-muted space-y-3 leading-relaxed"></div>
+      <div class="mt-6 pt-3 border-t border-hairline flex justify-end">
+        <button onclick="closeProjectModal()" class="px-3 py-1.5 rounded bg-surface-3 border border-hairline text-ink hover:bg-surface-4 transition">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-24 sm:bottom-6 left-4 sm:left-6 z-50 px-4 py-2.5 rounded-lg border border-hairline-strong bg-surface-2 text-ink font-mono text-xs shadow-2xl hidden items-center space-x-2 space-x-reverse transition-all transform duration-200">
+    <span class="w-2 h-2 rounded-full bg-status-online"></span>
+    <span id="toastMessage">تم النسخ</span>
+  </div>
+
+  <!-- STICKY MOBILE ACTION BAR -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-surface-1/95 backdrop-blur-md border-t border-hairline p-2.5 px-4 flex items-center justify-between gap-2.5 shadow-2xl pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+    <a href="https://wa.me/201096711601?text=مساء%20الخير%20يا%20سيف،%20شفت%20إعلانك%20وعاوز%20استفسار%20عن%20(موقع%20/%20متجر%20شوبيفاي%20/%20بورتفوليو)" target="_blank" class="flex-1 min-h-[46px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs flex items-center justify-center space-x-2 space-x-reverse shadow-md shadow-emerald-950/40">
+      <span>تواصل واتساب (رد فوري خلال دقائق) ⚡</span>
+    </a>
+    <a href="tel:+201096711601" class="min-h-[46px] px-3.5 rounded-lg bg-surface-2 border border-hairline text-ink text-xs flex items-center justify-center font-mono" title="اتصال مباشر">
+      <svg class="w-4 h-4 text-ink-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+    </a>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

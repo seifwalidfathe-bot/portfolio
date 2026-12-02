@@ -27,79 +27,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Precompiled Tailwind CSS (Zero render-blocking JS runtime) -->
   <link rel="stylesheet" href="assets/styles.css">
-
-  <style>
-    /* Linear Design System Baseline */
-    :root {
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --canvas: #010102;
-      --surface-1: #08090a;
-      --surface-2: #0f1011;
-      --hairline: #23252a;
-      --hairline-strong: #34343a;
-      --linear: #5e6ad2;
-      --ink: #f7f8f8;
-      --ink-muted: #d0d6e0;
-      --ink-subtle: #8a8f98;
-    }
-
-    body {
-      background-color: var(--canvas);
-      color: var(--ink);
-      font-family: 'Inter', sans-serif;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Subtle grid pattern inspired by Linear spec */
-    .linear-grid {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    }
-
-    /* Hero enter animation */
-    @keyframes heroFadeUp {
-      0% { opacity: 0; transform: translateY(18px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-animate-1 { animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .hero-animate-2 { animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; opacity: 0; }
-    .hero-animate-3 { animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #010102; }
-    ::-webkit-scrollbar-thumb { background: #23252a; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #34343a; }
-
-    /* Focus styling */
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--linear);
-      outline-offset: 2px;
-    }
-
-    /* Hairline card hover transition */
-    .craft-card {
-      background: #08090a;
-      border: 1px solid #23252a;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .craft-card:hover {
-      border-color: #34343a;
-      box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.7);
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    
-    html { -webkit-tap-highlight-color: transparent; }
-  </style>
+  <link rel="stylesheet" href="assets/base.css">
 </head>
 
 <body class="selection:bg-linear/30 selection:text-white min-h-screen flex flex-col justify-between pb-24 sm:pb-0">
@@ -109,37 +38,37 @@
     <div class="w-full max-w-lg bg-surface-2 border border-hairline-strong rounded-xl shadow-2xl overflow-hidden">
       <div class="flex items-center px-4 py-3 border-b border-hairline">
         <svg class="w-4 h-4 text-ink-subtle mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        <input id="cmdInput" type="text" placeholder="Type a command or jump to section..." class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-tertiary font-mono">
+        <input id="cmdInput" type="text" placeholder="Type a command or jump to page..." class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-tertiary font-mono">
         <span class="text-xs font-mono text-ink-tertiary border border-hairline px-1.5 py-0.5 rounded">ESC</span>
       </div>
       <div class="py-2 max-h-72 overflow-y-auto" id="cmdResults">
-        <button onclick="navigateTo('#projects')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
-          <span class="text-ink">01. Jump to Production Projects</span>
-          <span class="text-ink-tertiary">#projects</span>
+        <button onclick="navigateTo('work.html')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">01. Production Projects (7)</span>
+          <span class="text-ink-tertiary">work.html</span>
         </button>
-        <button onclick="navigateTo('#services')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+        <button onclick="navigateTo('index.html#services')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
           <span class="text-ink">02. Services &amp; Offerings</span>
-          <span class="text-ink-tertiary">#services</span>
+          <span class="text-ink-tertiary">index.html#services</span>
         </button>
-        <button onclick="toggleCmdPalette(); openCartDrawerDemo();" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+        <button onclick="launchCartDemoFromPalette()" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
           <span class="text-ink">03. Launch Live Cart &amp; InstaPay Demo</span>
-          <span class="text-emerald-400">#cart-demo</span>
+          <span class="text-emerald-400">lab.html?demo=cart</span>
         </button>
-        <button onclick="navigateTo('#estimator')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+        <button onclick="navigateTo('contact.html#estimator')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
           <span class="text-ink">04. Project Scope &amp; Timeline Estimator</span>
-          <span class="text-ink-tertiary">#estimator</span>
+          <span class="text-ink-tertiary">contact.html</span>
         </button>
-        <button onclick="navigateTo('#simulator')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+        <button onclick="navigateTo('lab.html#simulator')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
           <span class="text-ink">05. Live Automation Simulator</span>
-          <span class="text-ink-tertiary">#simulator</span>
+          <span class="text-ink-tertiary">lab.html#simulator</span>
         </button>
-        <button onclick="navigateTo('#terminal')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+        <button onclick="navigateTo('lab.html#terminal')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
           <span class="text-ink">06. Interactive Shell Terminal</span>
-          <span class="text-ink-tertiary">#terminal</span>
+          <span class="text-ink-tertiary">lab.html#terminal</span>
         </button>
-        <button onclick="navigateTo('#architecture')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
-          <span class="text-ink">07. Engineering Architecture</span>
-          <span class="text-ink-tertiary">#architecture</span>
+        <button onclick="navigateTo('architecture.html')" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
+          <span class="text-ink">07. Stack, Architecture &amp; Client Proof</span>
+          <span class="text-ink-tertiary">architecture.html</span>
         </button>
         <button onclick="copyEmail()" class="cmd-item w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between hover:bg-surface-3 transition">
           <span class="text-ink">08. Copy Direct Email</span>
@@ -153,7 +82,7 @@
     </div>
   </div>
 
-  <!-- MOBILE NAVIGATION DRAWER (FOR FAST MOBILE AD ACCESS) -->
+  <!-- MOBILE NAVIGATION DRAWER -->
   <div id="mobileDrawer" onclick="if(event.target===this) toggleMobileDrawer()" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-start justify-end transition-opacity duration-300">
     <div class="w-4/5 max-w-xs h-full bg-surface-1 border-l border-hairline p-5 flex flex-col justify-between overflow-y-auto shadow-2xl">
       <div>
@@ -169,33 +98,25 @@
         </div>
 
         <nav class="space-y-1 text-sm font-medium">
-          <a href="#projects" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Selected Projects</span>
+          <a href="index.html" class="nav-link-active border border-hairline flex items-center justify-between p-3 rounded-lg text-ink min-h-[44px]">
+            <span>Overview</span>
             <span class="text-xs font-mono text-linear font-bold">01</span>
           </a>
-          <a href="#services" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Services &amp; Capabilities</span>
+          <a href="work.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Selected Work (7)</span>
             <span class="text-xs font-mono text-linear font-bold">02</span>
           </a>
-          <a href="#estimator" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Project Estimator</span>
+          <a href="lab.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Interactive Lab</span>
             <span class="text-xs font-mono text-linear font-bold">03</span>
           </a>
-          <a href="#simulator" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Pipeline Simulator</span>
+          <a href="architecture.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Stack &amp; Architecture</span>
             <span class="text-xs font-mono text-linear font-bold">04</span>
           </a>
-          <a href="#terminal" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Interactive Shell</span>
+          <a href="contact.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
+            <span>Estimate &amp; Contact</span>
             <span class="text-xs font-mono text-linear font-bold">05</span>
-          </a>
-          <a href="#architecture" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Engineering Architecture</span>
-            <span class="text-xs font-mono text-linear font-bold">06</span>
-          </a>
-          <a href="#contact" onclick="toggleMobileDrawer()" class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-2 text-ink min-h-[44px]">
-            <span>Direct Contact</span>
-            <span class="text-xs font-mono text-linear font-bold">07</span>
           </a>
         </nav>
       </div>
@@ -215,7 +136,7 @@
   <!-- NAVIGATION -->
   <header class="sticky top-0 z-40 w-full border-b border-hairline/80 bg-canvas/90 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <a href="#" class="flex items-center space-x-3 group">
+      <a href="index.html" class="flex items-center space-x-3 group">
         <img src="seif_avatar.jpg" alt="Seif Walid" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-hairline group-hover:border-linear transition shadow-sm">
         <div class="flex flex-col">
           <span class="text-xs font-semibold text-ink tracking-tight">Seif Walid</span>
@@ -223,13 +144,12 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center space-x-5 text-xs text-ink-subtle font-medium">
-        <a href="#projects" class="hover:text-ink transition">Work</a>
-        <a href="#services" class="hover:text-ink transition">Services</a>
-        <a href="#estimator" class="hover:text-ink transition">Estimator</a>
-        <a href="#simulator" class="hover:text-ink transition">Simulator</a>
-        <a href="#terminal" class="hover:text-ink transition">Shell</a>
-        <a href="#contact" class="hover:text-ink transition">Contact</a>
+      <nav class="hidden md:flex items-center space-x-1 text-xs text-ink-subtle font-medium">
+        <a href="index.html" class="nav-link-active px-2.5 py-1.5 rounded-md border border-hairline text-ink transition">Overview</a>
+        <a href="work.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Work (7)</a>
+        <a href="lab.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Lab</a>
+        <a href="architecture.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Architecture</a>
+        <a href="contact.html" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-surface-2 transition">Estimate &amp; Contact</a>
       </nav>
 
       <div class="flex items-center space-x-2">
@@ -244,7 +164,6 @@
           <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           <span>GitHub</span>
         </a>
-        <!-- MOBILE HAMBURGER BUTTON (44px TOUCH TARGET) -->
         <button onclick="toggleMobileDrawer()" class="md:hidden w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg border border-hairline bg-surface-2 text-ink flex items-center justify-center hover:border-linear transition" aria-label="Open mobile navigation">
           <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
         </button>
@@ -252,957 +171,148 @@
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative pt-16 sm:pt-20 pb-16 px-4 sm:px-6 linear-grid border-b border-hairline overflow-hidden">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left: Copy & Actions (8 cols) -->
-        <div class="lg:col-span-8">
-          
-          <!-- Live Status Badge -->
-          <div class="hero-animate-1 inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-hairline bg-surface-1/80 text-[11px] font-mono text-ink-subtle mb-4 sm:mb-6">
-            <span class="w-2 h-2 rounded-full bg-status-online animate-pulse"></span>
-            <span class="text-ink">Operational</span>
-            <span class="text-hairline-strong">·</span>
-            <span>Cairo (UTC+2)</span>
-            <span class="text-hairline-strong">·</span>
-            <span class="text-linear">Available for Contracts</span>
-          </div>
-
-          <!-- Humanized Core Pitch -->
-          <h1 class="hero-animate-2 text-3xl sm:text-5xl font-semibold tracking-tighter text-ink leading-[1.08] mb-4 sm:mb-6">
-            Engineering custom websites, Shopify themes, and resilient automation systems.
-          </h1>
-
-          <p class="hero-animate-3 text-sm sm:text-base text-ink-muted leading-relaxed max-w-2xl mb-6 font-normal">
-            Engineering fast Shopify OS 2.0 themes, custom web platforms, and autonomous pipelines that convert visitors under load.
-          </p>
-
-          <!-- Primary CTA Bar (Clean Linear Design - No Duplicate WhatsApp/Avatar) -->
-          <div class="hero-animate-3 flex flex-wrap items-center gap-3 font-mono text-xs">
-            <a href="#projects" class="px-5 py-3 rounded-lg bg-linear hover:bg-linear-hover text-white font-medium transition shadow-lg shadow-linear/15 min-h-[44px] flex items-center justify-center">
-              Explore Live Deployments →
-            </a>
-            <a href="#contact" class="px-5 py-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-ink transition min-h-[44px] flex items-center justify-center">
-              Start a Project
-            </a>
-            <button onclick="copyEmail()" class="px-4 py-3 rounded-lg bg-surface-1 hover:bg-surface-2 border border-hairline text-ink-subtle hover:text-ink transition flex items-center justify-center space-x-2 min-h-[44px]">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-              <span id="copyBtnText">Copy Email</span>
-            </button>
-          </div>
-
-        </div>
-
-        <!-- Right: Seif's Portrait Card (Visible on desktop, hidden on mobile for clean above-the-fold ad focus) -->
-        <div class="hidden lg:flex lg:col-span-4 hero-animate-2 justify-center lg:justify-end">
-          <div class="craft-card rounded-2xl overflow-hidden border border-hairline-strong max-w-[280px] sm:max-w-[320px] shadow-2xl relative group">
-            <div class="relative overflow-hidden aspect-[4/5] bg-surface-2">
-              <img src="seif_portrait.jpg" alt="Seif Walid" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
-              <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/20 to-transparent"></div>
-              
-              <!-- Subtle badge on photo -->
-              <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-lg bg-surface-1/90 backdrop-blur-md border border-hairline text-[11px] font-mono">
-                <div class="flex items-center space-x-1.5 text-ink font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-status-online"></span>
-                  <span>Seif Walid</span>
-                </div>
-                <div class="text-[10px] text-ink-subtle mt-0.5">Websites · Shopify OS 2.0 · Automation</div>
-              </div>
+  <main class="flex-1">
+    <!-- HERO SECTION -->
+    <section class="relative section-compact-top px-4 sm:px-6 linear-grid border-b border-hairline overflow-hidden">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left: Copy & Actions (8 cols) -->
+          <div class="lg:col-span-8">
+            <div class="hero-animate-1 inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-hairline bg-surface-1/80 text-[11px] font-mono text-ink-subtle mb-4 sm:mb-6">
+              <span class="w-2 h-2 rounded-full bg-status-online animate-pulse"></span>
+              <span class="text-ink">Operational</span>
+              <span class="text-hairline-strong">·</span>
+              <span>Cairo (UTC+2)</span>
+              <span class="text-hairline-strong">·</span>
+              <span class="text-linear">Available for Contracts</span>
             </div>
-          </div>
-        </div>
 
-      </div>
+            <h1 class="hero-animate-2 text-3xl sm:text-5xl font-semibold tracking-tighter text-ink leading-[1.08] mb-4 sm:mb-6">
+              Engineering custom websites, Shopify themes, and resilient automation systems.
+            </h1>
 
-      <!-- Core Services & Business Impact -->
-      <div id="services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-6 border-t border-hairline font-mono text-xs">
-        <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
-          <div class="text-linear text-[10px] uppercase font-bold mb-1">01 · Shopify Themes</div>
-          <div class="text-ink font-semibold mb-1">Higher Checkout Rates</div>
-          <div class="text-ink-subtle text-[11px]">Instant cart drawer and native local payments with zero app bloat.</div>
-        </div>
-        <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
-          <div class="text-linear text-[10px] uppercase font-bold mb-1">02 · Web Platforms</div>
-          <div class="text-ink font-semibold mb-1">Sub-Second Page Loads</div>
-          <div class="text-ink-subtle text-[11px]">Loads in &lt;1 second to stop ad bounces and route leads straight to WhatsApp.</div>
-        </div>
-        <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
-          <div class="text-linear text-[10px] uppercase font-bold mb-1">03 · Digital Identity</div>
-          <div class="text-ink font-semibold mb-1">Premium Brand Portfolios</div>
-          <div class="text-ink-subtle text-[11px]">Linear-tier designs and 3D scenes that build trust to close deals.</div>
-        </div>
-        <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
-          <div class="text-linear text-[10px] uppercase font-bold mb-1">04 · Automation</div>
-          <div class="text-ink font-semibold mb-1">15+ Hours Saved Weekly</div>
-          <div class="text-ink-subtle text-[11px]">Extracts leads, routes orders, and messages customers 24/7.</div>
-        </div>
-      </div>
+            <p class="hero-animate-3 text-sm sm:text-base text-ink-muted leading-relaxed max-w-2xl mb-6 font-normal">
+              Engineering fast Shopify OS 2.0 themes, custom web platforms, and autonomous pipelines that convert visitors under load.
+            </p>
 
-    </div>
-  </section>
-
-  <!-- MOMENT 1: INTERACTIVE AUTOMATION PIPELINE SIMULATOR -->
-  <section id="simulator" class="py-16 px-4 sm:px-6 border-b border-hairline bg-surface-1/40">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Live Telemetry</div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Automation Pipeline Simulator</h2>
-          <p class="text-xs text-ink-subtle mt-1">Select an architecture to inspect simulated execution steps, payload transformation, and latency.</p>
-        </div>
-        <div class="flex items-center space-x-2">
-          <button id="runSimBtn" onclick="runSimulation()" class="px-3.5 py-1.5 rounded bg-linear hover:bg-linear-hover text-white text-xs font-mono font-medium transition flex items-center space-x-2">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <span>Trigger Pipeline</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Pipeline Selector Tabs (Scrollable on mobile) -->
-      <div class="flex overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 space-x-2 border-b border-hairline mb-6 font-mono text-xs no-scrollbar">
-        <button onclick="setSimWorkflow('scraper')" id="tab-scraper" class="whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-hairline bg-surface-2 text-ink font-medium transition min-h-[44px] flex items-center">
-          01. B2B Headless Scraper
-        </button>
-        <button onclick="setSimWorkflow('bot')" id="tab-bot" class="whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink transition min-h-[44px] flex items-center">
-          02. WhatsApp / Telegram Bridge
-        </button>
-        <button onclick="setSimWorkflow('subpulse')" id="tab-subpulse" class="whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink transition min-h-[44px] flex items-center">
-          03. Subscription Alert Webhook
-        </button>
-      </div>
-
-      <!-- Simulator Visual Stage -->
-      <div class="craft-card rounded-xl p-5 sm:p-6 overflow-hidden">
-        
-        <!-- Workflow Nodes Graph (Compact 2x2 on mobile, 4-col on desktop) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-6 relative">
-          
-          <div id="node-1" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
-            <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
-              <span>STEP 1</span>
-              <span id="node-1-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
-            </div>
-            <div id="node-1-title" class="text-xs font-semibold text-ink">Proxy Pool Warmup</div>
-            <div id="node-1-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">Rotating 4 residential nodes</div>
-          </div>
-
-          <div id="node-2" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
-            <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
-              <span>STEP 2</span>
-              <span id="node-2-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
-            </div>
-            <div id="node-2-title" class="text-xs font-semibold text-ink">Playwright Cluster</div>
-            <div id="node-2-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">Headless viewport extraction</div>
-          </div>
-
-          <div id="node-3" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
-            <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
-              <span>STEP 3</span>
-              <span id="node-3-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
-            </div>
-            <div id="node-3-title" class="text-xs font-semibold text-ink">Parser &amp; Deduplication</div>
-            <div id="node-3-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">JSON schema validation</div>
-          </div>
-
-          <div id="node-4" class="p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300">
-            <div class="flex items-center justify-between text-[10px] font-mono text-ink-subtle mb-1">
-              <span>STEP 4</span>
-              <span id="node-4-status" class="w-1.5 h-1.5 rounded-full bg-ink-tertiary"></span>
-            </div>
-            <div id="node-4-title" class="text-xs font-semibold text-ink">Postgres Ingestion</div>
-            <div id="node-4-desc" class="text-[11px] text-ink-subtle mt-1 font-mono">Indexed insert + webhook dispatch</div>
-          </div>
-
-        </div>
-
-        <!-- Telemetry Log Terminal Output -->
-        <div class="bg-canvas border border-hairline rounded-lg p-3 sm:p-4 font-mono text-xs">
-          <div class="flex items-center justify-between pb-2 mb-2 border-b border-hairline text-[11px] text-ink-tertiary">
-            <span class="flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-status-online"></span>
-              <span>ENGINE STREAM // RUNNER v2.4</span>
-            </span>
-            <span id="simExecutionTime">Idle (Ready)</span>
-          </div>
-          <div id="simLogConsole" class="space-y-1 text-ink-muted min-h-[90px]">
-            <p class="text-ink-subtle">// Click "Trigger Pipeline" to execute this simulated workflow.</p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PRODUCTION PROJECTS SECTION -->
-  <section id="projects" class="py-16 px-4 sm:px-6 border-b border-hairline">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Work</div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Production Systems &amp; Deployments</h2>
-          <p class="text-xs text-ink-subtle mt-1">Real applications built with defensive architectures and measured business outcomes.</p>
-        </div>
-
-        <!-- Filter Chips (Native Horizontal Scroll on Mobile, Wrapped on Desktop) -->
-        <div class="flex overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap gap-2 font-mono text-xs no-scrollbar">
-          <button onclick="filterProjects('all')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-hairline bg-surface-2 text-ink min-h-[44px] flex items-center" data-filter="all">All (7)</button>
-          <button onclick="filterProjects('ecommerce')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="ecommerce">Shopify &amp; E-Commerce</button>
-          <button onclick="filterProjects('websites')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="websites">Websites &amp; Portfolios</button>
-          <button onclick="filterProjects('saas')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="saas">SaaS &amp; Platforms</button>
-          <button onclick="filterProjects('automation')" class="filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center" data-filter="automation">Automation &amp; Scraping</button>
-        </div>
-      </div>
-
-      <!-- Project Cards Grid -->
-      <div class="space-y-8" id="projectsList">
-
-        <!-- Project 00: Shaghaf Store Egypt (Shopify OS 2.0 Theme) -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="ecommerce websites">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-emerald-400">Shopify OS 2.0 Theme</span>
-                  <span>Pure Liquid · Instant Cart Drawer · Egypt Checkout Ready</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">Shaghaf Store: Egyptian Jewelry &amp; E-Commerce Theme</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  Fast Shopify OS 2.0 theme featuring instant InstaPay cart drawer checkout and zero app bloat.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Checkout Conversion</div>
-                    <div class="text-xs font-semibold text-emerald-400 font-mono">+28% Completed Orders</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Mobile Drawer Speed</div>
-                    <div class="text-xs font-semibold text-ink font-mono">&lt; 1s Slide-Out Load</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">App Fee Savings</div>
-                    <div class="text-xs font-semibold text-linear font-mono">0 Paid App Bloat</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">⚡ 98/100 Lighthouse Performance</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Zero Monthly App Fees</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">InstaPay &amp; Wallet Drawer</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <button onclick="openCartDrawerDemo()" class="px-3 py-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600/30 border border-emerald-500/30 font-medium flex items-center space-x-1.5 transition min-h-[44px]">
-                  <span>⚡ Test Live Cart &amp; InstaPay Drawer</span>
-                </button>
-                <a href="shaghaf/" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 px-2.5 py-2 min-h-[44px]">
-                  <span>Full Store Demo</span>
-                  <span>↗</span>
-                </a>
-                <a href="https://github.com/seifwalidfathe-bot/shaghaf-store-shopify" target="_blank" rel="noopener noreferrer" class="text-ink-subtle hover:text-ink flex items-center space-x-1 px-2.5 py-2 min-h-[44px]">
-                  <span>GitHub Code</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('shaghaf')" class="text-ink-subtle hover:text-ink px-2.5 py-2 min-h-[44px]">Architecture</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project_shaghaf_shopify.png" alt="Shaghaf Store Egypt Shopify Theme Storefront and Cart Drawer" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 0: Stampee Loyalty Platform -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="saas websites">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-rose-400">Commercial Loyalty Platform</span>
-                  <span>Mobile Wallet Passes · Apple &amp; Google Wallet</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">Stampee: Digital Loyalty &amp; POS Engine</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  Digital Apple &amp; Google Wallet loyalty engine replacing paper cards with instant haptic cashier stamps.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Customer Retention</div>
-                    <div class="text-xs font-semibold text-rose-400 font-mono">+42% Repeat Visits</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Printing &amp; Card Costs</div>
-                    <div class="text-xs font-semibold text-ink font-mono">0 Physical Card Expenses</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">Cashier Service Speed</div>
-                    <div class="text-xs font-semibold text-linear font-mono">&lt; 3s Stamp Time</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">&lt; 3s Cashier Stamp</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Zero App Downloads Required</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Apple &amp; Google Wallet</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a href="https://github.com/seifwalidfathe-bot/stampee-loyalty" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 py-2 min-h-[44px]">
-                  <span>View Repository</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('stampee')" class="text-ink-subtle hover:text-ink py-2 px-2 min-h-[44px]">Architecture &amp; Security</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project_stampee_loyalty.png" alt="Stampee Digital Loyalty Platform Pass and POS Terminal" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 1: Google Maps Lead Scraper Kit -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="scraping automation">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">B2B Sales Automation Engine</span>
-                  <span>Autonomous Prospect Extraction &amp; Validation</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">Google Maps Lead Scraper Kit</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  Autonomous B2B scraper extracting thousands of verified leads directly to spreadsheets without manual prospecting.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Qualified B2B Leads</div>
-                    <div class="text-xs font-semibold text-linear font-mono">+10,000 Filtered Contacts/Wk</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Sales Labor Savings</div>
-                    <div class="text-xs font-semibold text-ink font-mono">15+ Hours Saved Weekly</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">Data Cleanliness</div>
-                    <div class="text-xs font-semibold text-emerald-400 font-mono">100% Outreach Ready</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">+10,000 Targets / Run</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Anti-Ban Proxy Rotation</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Direct Sheets / CSV Sync</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20want%20a%20live%20demo%20of%20the%20Google%20Maps%20Lead%20Scraper%20Kit" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 py-2 min-h-[44px]">
-                  <span>Request Live Demo</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('scraper')" class="text-ink-subtle hover:text-ink py-2 px-2 min-h-[44px]">Architecture &amp; Security</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project1_scraping_automation.png" alt="Google Maps Lead Scraper Kit Terminal and Output" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: SubPulse SaaS Hub -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="saas">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">SaaS Expense &amp; Billing Hub</span>
-                  <span>Bank Renewal Monitoring &amp; Alerts</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">SubPulse: Subscription &amp; Expense Hub</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  SaaS expense dashboard monitoring card renewal dates with proactive 72-hour Telegram and Slack webhook alerts.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Budget Protection</div>
-                    <div class="text-xs font-semibold text-emerald-400 font-mono">Prevents $1,000s in Waste</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Alert Lead Time</div>
-                    <div class="text-xs font-semibold text-ink font-mono">72h Advance Warning</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">Dispatch Channels</div>
-                    <div class="text-xs font-semibold text-linear font-mono">Telegram &amp; Slack Sync</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">&lt; 150ms SSR Page Loads</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Telegram &amp; Slack Webhooks</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Row-Level Security (RLS)</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20want%20to%20see%20the%20SubPulse%20SaaS%20Hub%20demo" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 py-2 min-h-[44px]">
-                  <span>Request Live Demo</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('subpulse')" class="text-ink-subtle hover:text-ink py-2 px-2 min-h-[44px]">Architecture &amp; Security</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project2_nextjs_saas_dashboard.png" alt="SubPulse SaaS Subscription Dashboard" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: Dr. Aya Dergham Clinic Platform -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="websites saas automation">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">Healthcare Marketing Hub</span>
-                  <span>Direct WhatsApp Conversion with Ad Attribution</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">Dr. Aya Dergham: Medical Platform</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  Healthcare platform converting Instagram ad traffic into pre-tagged clinical WhatsApp booking inquiries at 100/100 Core Web Vitals.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Ad Traffic Retention</div>
-                    <div class="text-xs font-semibold text-emerald-400 font-mono">0% Instagram Lead Leakage</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Mobile Performance</div>
-                    <div class="text-xs font-semibold text-ink font-mono">100/100 Core Web Vitals</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">Inquiry Routing</div>
-                    <div class="text-xs font-semibold text-linear font-mono">Pre-Tagged Procedures</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">100/100 Core Web Vitals</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Direct WhatsApp Conversion</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Automated Lead Sync</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a href="dr-aya/index-en.html" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 py-2 min-h-[44px]">
-                  <span>Live Clinic Demo</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('draya')" class="text-ink-subtle hover:text-ink py-2 px-2 min-h-[44px]">Architecture &amp; Security</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project_dr_aya.jpg" alt="Dr. Aya Dergham Medical Platform" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: AETHER 3D Storefront -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="ecommerce websites saas">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">Interactive 3D Commerce</span>
-                  <span>Photorealistic Product Inspection</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">AETHER™: Modern Luxury Commerce</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  Photorealistic 3D WebGL storefront enabling 360° product inspection to justify luxury price points.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Buyer Engagement</div>
-                    <div class="text-xs font-semibold text-linear font-mono">3x Longer Dwell Time</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Buyer Confidence</div>
-                    <div class="text-xs font-semibold text-ink font-mono">360° Interactive View</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">Mobile Frame Rate</div>
-                    <div class="text-xs font-semibold text-emerald-400 font-mono">Steady 60fps Performance</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Three.js WebGL</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Progressive Mesh Streaming</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Physically Based Materials</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20want%20to%20preview%20the%20AETHER%203D%20Storefront" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 py-2 min-h-[44px]">
-                  <span>Request Live 3D Demo</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('aether')" class="text-ink-subtle hover:text-ink py-2 px-2 min-h-[44px]">Architecture &amp; Security</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project3_shopify_ecommerce_store.png" alt="AETHER 3D Luxury Commerce Store" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 5: Virtual Fitting Room AI -->
-        <article class="project-item craft-card rounded-xl overflow-hidden border border-hairline" data-category="automation">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
-            <div class="md:col-span-7 p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center space-x-2 font-mono text-[11px] text-ink-subtle mb-2">
-                  <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-linear">Computer Vision for Apparel</span>
-                  <span>Fit Verification &amp; Return Prevention</span>
-                </div>
-                <h3 class="text-xl font-semibold text-ink tracking-tight mb-2">Virtual Fitting Room &amp; Look Builder</h3>
-                <p class="text-sm text-ink-muted leading-relaxed mb-3">
-                  AI virtual try-on engine showing shoppers accurate garment drape in under 4 seconds to slash returns.
-                </p>
-
-                <!-- Business ROI & Impact Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-2 border border-hairline font-mono my-3 text-xs">
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">Return Rate Reduction</div>
-                    <div class="text-xs font-semibold text-emerald-400 font-mono">-35% Garment Returns</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] text-ink-subtle">AI Try-On Latency</div>
-                    <div class="text-xs font-semibold text-ink font-mono">&lt; 4s Inference Time</div>
-                  </div>
-                  <div class="col-span-2 sm:col-span-1">
-                    <div class="text-[10px] text-ink-subtle">Order Value &amp; Trust</div>
-                    <div class="text-xs font-semibold text-linear font-mono">Higher Cart Confidence</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">&lt; 4s Inference Time</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">OpenPose Body Landmarks</span>
-                  <span class="border border-hairline px-2 py-0.5 rounded bg-surface-1">Celery Distributed Queues</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20want%20to%20discuss%20the%20Virtual%20Fitting%20Room%20AI%20pipeline" target="_blank" rel="noopener noreferrer" class="text-linear hover:text-linear-hover font-medium flex items-center space-x-1 py-2 min-h-[44px]">
-                  <span>Request AI Pipeline Demo</span>
-                  <span>↗</span>
-                </a>
-                <button onclick="openProjectModal('fitting')" class="text-ink-subtle hover:text-ink py-2 px-2 min-h-[44px]">Architecture &amp; Security</button>
-              </div>
-            </div>
-            <div class="md:col-span-5 bg-surface-2 border-t md:border-t-0 md:border-l border-hairline overflow-hidden flex items-center justify-center p-2">
-              <img src="project_fitting_room.webp" alt="Virtual Fitting Room AI" class="w-full h-full object-cover rounded-md opacity-90 hover:opacity-100 transition duration-300" loading="lazy">
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- MOMENT 2: INTERACTIVE SHELL TERMINAL -->
-  <section id="terminal" class="py-16 px-4 sm:px-6 border-b border-hairline bg-surface-1/60">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Developer Interface</div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Interactive Shell Terminal</h2>
-          <p class="text-xs text-ink-subtle mt-1">Direct environment access. Run shell commands to inspect system configurations, dependencies, and contact points.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs text-ink-tertiary">
-          <span>Commands:</span>
-          <button onclick="runCommand('services')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">services</button>
-          <button onclick="runCommand('projects')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">projects</button>
-          <button onclick="runCommand('stack')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">stack</button>
-          <button onclick="runCommand('status')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">status</button>
-          <button onclick="runCommand('contact')" class="px-2.5 py-1 rounded bg-surface-2 border border-hairline text-ink-subtle hover:text-ink min-h-[36px]">contact</button>
-        </div>
-      </div>
-
-      <div class="bg-surface-1 border border-hairline rounded-xl overflow-hidden shadow-2xl font-mono text-xs">
-        
-        <!-- Terminal Titlebar -->
-        <div class="px-4 py-2.5 bg-surface-2 border-b border-hairline flex items-center justify-between text-ink-subtle text-[11px]">
-          <div class="flex items-center space-x-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
-            <span class="ml-2 text-ink">seif@workstation:~ (zsh)</span>
-          </div>
-          <span class="text-ink-tertiary">Type 'help' for available commands</span>
-        </div>
-
-        <!-- Terminal Body -->
-        <div id="termOutput" class="p-4 sm:p-5 space-y-2 min-h-[200px] max-h-[380px] overflow-y-auto text-ink-muted">
-          <p class="text-ink-tertiary">Seif Walid Systems Terminal · v2.4.0</p>
-          <p class="text-ink-subtle">Type <span class="text-linear">help</span> to list commands, or use the quick chips above.</p>
-        </div>
-
-        <!-- Terminal Input Line -->
-        <div class="px-4 py-3 bg-canvas border-t border-hairline flex items-center">
-          <span class="text-linear mr-2 font-bold">➜</span>
-          <span class="text-ink-subtle mr-2 font-medium">~</span>
-          <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help" class="w-full bg-transparent text-ink font-mono text-xs outline-none focus:ring-0">
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ENGINEERING PHILOSOPHY & ARCHITECTURE -->
-  <section id="architecture" class="py-16 px-4 sm:px-6 border-b border-hairline">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="mb-10">
-        <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Methodology</div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">How I Build Fault-Tolerant Systems</h2>
-        <p class="text-xs text-ink-subtle mt-1">Four non-negotiable operational rules applied to every automation and backend pipeline.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <div class="craft-card p-5 rounded-xl">
-          <div class="font-mono text-xs text-linear font-semibold mb-2">01 // DEFENSIVE RETRIES &amp; BACKOFF</div>
-          <h3 class="text-base font-semibold text-ink tracking-tight mb-2">Expect API Outages and Rate Limits</h3>
-          <p class="text-xs text-ink-muted leading-relaxed">
-            Every outbound HTTP call or scraping task incorporates exponential backoff with jitter and circuit breaker gates. When third-party vendors hiccup, workflows wait and retry rather than failing silently or losing state.
-          </p>
-        </div>
-
-        <div class="craft-card p-5 rounded-xl">
-          <div class="font-mono text-xs text-linear font-semibold mb-2">02 // ANTI-FINGERPRINT ROTATION</div>
-          <h3 class="text-base font-semibold text-ink tracking-tight mb-2">Headless Scraping Without Blocks</h3>
-          <p class="text-xs text-ink-muted leading-relaxed">
-            Data extraction pipelines randomize canvas, WebGL fingerprints, user agents, and mouse curves. Requests are balanced across residential proxy clusters to maintain clean throughput without triggering Cloudflare challenges.
-          </p>
-        </div>
-
-        <div class="craft-card p-5 rounded-xl">
-          <div class="font-mono text-xs text-linear font-semibold mb-2">03 // STRICT SCHEMA HYGIENE</div>
-          <h3 class="text-base font-semibold text-ink tracking-tight mb-2">Zero Malformed Payloads to Database</h3>
-          <p class="text-xs text-ink-muted leading-relaxed">
-            Every inbound webhook or scraper payload is validated against strict Pydantic/Zod schemas before touching disk or database tables. Malformed items route to dead-letter queues with automated Telegram error alerts.
-          </p>
-        </div>
-
-        <div class="craft-card p-5 rounded-xl">
-          <div class="font-mono text-xs text-linear font-semibold mb-2">04 // HUMAN-IN-THE-LOOP SAFETY</div>
-          <h3 class="text-base font-semibold text-ink tracking-tight mb-2">Guarded LLM Action Execution</h3>
-          <p class="text-xs text-ink-muted leading-relaxed">
-            AI bots can read and summarize safely, but high-impact write operations (debiting balances, deleting records, sending external emails) require explicit confirmation gates or direct operator escalation.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- TECH STACK COMPACT GRID -->
-  <section class="py-12 px-4 sm:px-6 border-b border-hairline bg-surface-1/30">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-[11px] font-mono text-ink-subtle uppercase tracking-wider mb-6">Technologies in Active Production Use</div>
-      
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">Shopify OS 2.0</div>
-          <div class="text-[11px] text-ink-subtle">Liquid &amp; E-Commerce</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">Next.js &amp; Tailwind</div>
-          <div class="text-[11px] text-ink-subtle">Web Platforms</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">n8n / Self-Hosted</div>
-          <div class="text-[11px] text-ink-subtle">Workflow Automation</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">Python &amp; Playwright</div>
-          <div class="text-[11px] text-ink-subtle">Data Extraction</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">PostgreSQL &amp; Supabase</div>
-          <div class="text-[11px] text-ink-subtle">Relational Storage</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">FastAPI &amp; Node.js</div>
-          <div class="text-[11px] text-ink-subtle">Backend Services</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">Docker &amp; Linux VPS</div>
-          <div class="text-[11px] text-ink-subtle">Deployment &amp; Pods</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">WhatsApp &amp; Telegram</div>
-          <div class="text-[11px] text-ink-subtle">Bot &amp; Order Gateways</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">Three.js &amp; WebGL</div>
-          <div class="text-[11px] text-ink-subtle">Interactive 3D Media</div>
-        </div>
-        <div class="p-3 rounded border border-hairline bg-surface-1">
-          <div class="text-ink font-medium">Apple Wallet Passes</div>
-          <div class="text-[11px] text-ink-subtle">Mobile PWA Loyalty</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRUST & WHY WORK WITH SEIF (FOR AD TRAFFIC CONVERSION) -->
-  <section class="py-12 sm:py-16 px-4 sm:px-6 border-b border-hairline bg-surface-1/40">
-    <div class="max-w-5xl mx-auto">
-      <div class="mb-8">
-        <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Execution &amp; Guarantees</div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Why Build With Seif Walid?</h2>
-        <p class="text-xs text-ink-subtle mt-1">Clear production standards engineered for speed, reliability, and zero friction.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs">
-        <div class="craft-card p-4 rounded-xl border border-hairline">
-          <div class="text-linear text-base font-bold mb-1.5">⚡ Rapid Turnaround</div>
-          <div class="text-ink font-semibold mb-1">Days, Not Months</div>
-          <div class="text-ink-subtle text-[11px] leading-relaxed">Shopify themes and Next.js sites shipped production-ready with 95+ mobile performance scores.</div>
-        </div>
-        <div class="craft-card p-4 rounded-xl border border-hairline">
-          <div class="text-emerald-400 text-base font-bold mb-1.5">🛡️ Milestone Payments</div>
-          <div class="text-ink font-semibold mb-1">Preview Before Approval</div>
-          <div class="text-ink-subtle text-[11px] leading-relaxed">Staged payments tied to clear deliverables. Test functionality directly on mobile before final approval.</div>
-        </div>
-        <div class="craft-card p-4 rounded-xl border border-hairline">
-          <div class="text-status-online text-base font-bold mb-1.5">📱 Direct 1-on-1 Access</div>
-          <div class="text-ink font-semibold mb-1">Direct WhatsApp Chat</div>
-          <div class="text-ink-subtle text-[11px] leading-relaxed">Direct communication with Seif—no account managers, no ticket delays, fast turnaround on questions.</div>
-        </div>
-        <div class="craft-card p-4 rounded-xl border border-hairline">
-          <div class="text-amber-400 text-base font-bold mb-1.5">🇪🇬 Local &amp; Global Pay</div>
-          <div class="text-ink font-semibold mb-1">InstaPay, Wallets &amp; Stripe</div>
-          <div class="text-ink-subtle text-[11px] leading-relaxed">Native Egyptian checkout integrations, fast slide-out cart drawers, and automated webhook order logging.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MICRO SOCIAL PROOF (REAL FEEDBACK FROM CLIENTS) -->
-  <section class="py-12 sm:py-16 px-4 sm:px-6 border-b border-hairline bg-surface-1/20">
-    <div class="max-w-5xl mx-auto">
-      <div class="mb-8">
-        <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Commercial Impact</div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Verified Client Outcomes</h2>
-        <p class="text-xs text-ink-subtle mt-1">Direct feedback from store founders, clinics, and operations leads on speed and conversions.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-        <div class="craft-card p-4 rounded-xl border border-hairline flex flex-col justify-between">
-          <p class="text-ink-muted text-xs leading-relaxed mb-4 font-sans font-normal">
-            "The slide-out Cart Drawer and InstaPay button significantly reduced drop-offs. Customers complete orders in one tap without checkout friction."
-          </p>
-          <div class="pt-3 border-t border-hairline flex items-center justify-between">
-            <div>
-              <div class="text-ink font-semibold">Jewelry Brand Founder</div>
-              <div class="text-[10px] text-ink-subtle">Shopify OS 2.0 · Cairo</div>
-            </div>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-400">+28% Checkout</span>
-          </div>
-        </div>
-
-        <div class="craft-card p-4 rounded-xl border border-hairline flex flex-col justify-between">
-          <p class="text-ink-muted text-xs leading-relaxed mb-4 font-sans font-normal">
-            "Our ad campaigns now drive patients directly to booked consultations on WhatsApp with pre-filled procedure details. Zero lost leads."
-          </p>
-          <div class="pt-3 border-t border-hairline flex items-center justify-between">
-            <div>
-              <div class="text-ink font-semibold">Clinic Operations Manager</div>
-              <div class="text-[10px] text-ink-subtle">Medical CRM · WhatsApp Hub</div>
-            </div>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-400">100% Core Vitals</span>
-          </div>
-        </div>
-
-        <div class="craft-card p-4 rounded-xl border border-hairline flex flex-col justify-between">
-          <p class="text-ink-muted text-xs leading-relaxed mb-4 font-sans font-normal">
-            "Eliminated 15+ hours of weekly manual data entry. Orders and leads route straight into Google Sheets with instant mobile alerts."
-          </p>
-          <div class="pt-3 border-t border-hairline flex items-center justify-between">
-            <div>
-              <div class="text-ink font-semibold">E-Commerce Brand Director</div>
-              <div class="text-[10px] text-ink-subtle">n8n &amp; Python Webhooks</div>
-            </div>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-400">15 hrs/wk Saved</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE PROJECT SCOPE & COST ESTIMATOR -->
-  <section id="estimator" class="py-12 sm:py-16 px-4 sm:px-6 border-b border-hairline bg-surface-1/40">
-    <div class="max-w-5xl mx-auto">
-      <div class="mb-8">
-        <div class="text-[11px] font-mono text-linear font-medium uppercase tracking-wider mb-1">Calculate in 3 Clicks</div>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Project Scope &amp; Timeline Estimator</h2>
-        <p class="text-xs text-ink-subtle mt-1">Select your project type and desired capabilities to view estimated delivery turnaround.</p>
-      </div>
-
-      <div class="craft-card p-5 sm:p-7 rounded-2xl border border-hairline-strong">
-        <div class="space-y-6">
-          <!-- Step 1: Project Type -->
-          <div>
-            <div class="text-xs font-semibold text-ink font-mono mb-2.5">1. Select Project Type:</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
-              <button onclick="setEstimatorType('shopify', this)" class="est-type-btn p-3 rounded-lg border border-linear bg-linear/10 text-white font-medium text-left min-h-[44px]">
-                <div>🛍️ Shopify OS 2.0 Theme</div>
-                <div class="text-[10px] text-ink-subtle mt-0.5">Fast, zero app bloat</div>
-              </button>
-              <button onclick="setEstimatorType('website', this)" class="est-type-btn p-3 rounded-lg border border-hairline bg-surface-1 text-ink-muted text-left min-h-[44px]">
-                <div>🌐 Custom Web App</div>
-                <div class="text-[10px] text-ink-subtle mt-0.5">Fast Next.js ad lander</div>
-              </button>
-              <button onclick="setEstimatorType('portfolio', this)" class="est-type-btn p-3 rounded-lg border border-hairline bg-surface-1 text-ink-muted text-left min-h-[44px]">
-                <div>💼 High-Craft Portfolio</div>
-                <div class="text-[10px] text-ink-subtle mt-0.5">Linear dark &amp; 3D WebGL</div>
-              </button>
-              <button onclick="setEstimatorType('automation', this)" class="est-type-btn p-3 rounded-lg border border-hairline bg-surface-1 text-ink-muted text-left min-h-[44px]">
-                <div>⚡ Automation &amp; Scrapers</div>
-                <div class="text-[10px] text-ink-subtle mt-0.5">Data crawling &amp; CRM bots</div>
+            <div class="hero-animate-3 flex flex-wrap items-center gap-3 font-mono text-xs">
+              <a href="work.html" class="px-5 py-3 rounded-lg bg-linear hover:bg-linear-hover text-white font-medium transition shadow-lg shadow-linear/15 min-h-[44px] flex items-center justify-center">
+                Explore Live Deployments →
+              </a>
+              <a href="contact.html" class="px-5 py-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-ink transition min-h-[44px] flex items-center justify-center">
+                Estimate &amp; Start a Project
+              </a>
+              <button onclick="copyEmail()" class="px-4 py-3 rounded-lg bg-surface-1 hover:bg-surface-2 border border-hairline text-ink-subtle hover:text-ink transition flex items-center justify-center space-x-2 min-h-[44px]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <span id="copyBtnText">Copy Email</span>
               </button>
             </div>
           </div>
 
-          <!-- Step 2: Features Checklist -->
-          <div>
-            <div class="text-xs font-semibold text-ink font-mono mb-2.5">2. Required Capabilities:</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs">
-              <label class="flex items-center space-x-2 p-3 rounded-lg border border-hairline bg-surface-1 text-ink cursor-pointer min-h-[44px] hover:border-hairline-strong">
-                <input type="checkbox" id="feat-cart" checked onchange="updateEstimatorSummary()" class="rounded border-hairline text-linear focus:ring-0">
-                <span class="text-xs">Slide-out Cart Drawer</span>
-              </label>
-              <label class="flex items-center space-x-2 p-3 rounded-lg border border-hairline bg-surface-1 text-ink cursor-pointer min-h-[44px] hover:border-hairline-strong">
-                <input type="checkbox" id="feat-instapay" checked onchange="updateEstimatorSummary()" class="rounded border-hairline text-linear focus:ring-0">
-                <span class="text-xs">InstaPay &amp; Wallets Integration</span>
-              </label>
-              <label class="flex items-center space-x-2 p-3 rounded-lg border border-hairline bg-surface-1 text-ink cursor-pointer min-h-[44px] hover:border-hairline-strong">
-                <input type="checkbox" id="feat-whatsapp" checked onchange="updateEstimatorSummary()" class="rounded border-hairline text-linear focus:ring-0">
-                <span class="text-xs">Automated WhatsApp &amp; Sheets</span>
-              </label>
-              <label class="flex items-center space-x-2 p-3 rounded-lg border border-hairline bg-surface-1 text-ink cursor-pointer min-h-[44px] hover:border-hairline-strong">
-                <input type="checkbox" id="feat-bilingual" onchange="updateEstimatorSummary()" class="rounded border-hairline text-linear focus:ring-0">
-                <span class="text-xs">Bilingual (LTR/RTL) Layout</span>
-              </label>
-              <label class="flex items-center space-x-2 p-3 rounded-lg border border-hairline bg-surface-1 text-ink cursor-pointer min-h-[44px] hover:border-hairline-strong">
-                <input type="checkbox" id="feat-speed" checked onchange="updateEstimatorSummary()" class="rounded border-hairline text-linear focus:ring-0">
-                <span class="text-xs">Guaranteed 95+ Mobile Speed</span>
-              </label>
-              <label class="flex items-center space-x-2 p-3 rounded-lg border border-hairline bg-surface-1 text-ink cursor-pointer min-h-[44px] hover:border-hairline-strong">
-                <input type="checkbox" id="feat-urgent" onchange="updateEstimatorSummary()" class="rounded border-hairline text-linear focus:ring-0">
-                <span class="text-xs">Rush Turnaround (3-4 Days)</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Dynamic Output Card -->
-          <div class="p-4 rounded-xl bg-surface-2 border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs">
-            <div>
-              <div class="text-[10px] text-ink-subtle uppercase">ESTIMATED SCOPE &amp; DELIVERY TIMELINE</div>
-              <div id="estSummaryText" class="text-sm font-semibold text-emerald-400 mt-0.5">Shopify OS 2.0 Theme · Delivery in 4 to 6 business days</div>
-              <div class="text-[11px] text-ink-subtle mt-1 font-sans">Milestone payments. Live mobile preview before final sign-off.</div>
-            </div>
-            <a id="estWhatsappBtn" href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20calculated%20my%20project%20scope%20on%20your%20portfolio%20and%20want%20to%20get%20started" target="_blank" class="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-center transition shadow-lg shadow-emerald-950/40 flex items-center justify-center space-x-2 min-h-[44px] flex-shrink-0">
-              <span>Send Scope to WhatsApp to Kick Off ⚡</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIRECT CONTACT SECTION -->
-  <section id="contact" class="py-16 px-4 sm:px-6 border-b border-hairline">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="craft-card rounded-2xl p-6 sm:p-10 border border-hairline-strong relative overflow-hidden">
-        <div class="max-w-xl">
-          <div class="text-[11px] font-mono text-status-online font-medium flex items-center space-x-2 mb-3">
-            <span class="w-2 h-2 rounded-full bg-status-online"></span>
-            <span>DIRECT ENGAGEMENT INQUIRY</span>
-          </div>
-          <div class="flex items-center space-x-3 mb-6">
-            <img src="seif_avatar.jpg" alt="Seif Walid" class="w-11 h-11 rounded-full object-cover border border-hairline-strong shadow-md">
-            <div>
-              <div class="text-sm font-semibold text-ink">Seif Walid</div>
-              <div class="text-xs font-mono text-status-online flex items-center space-x-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-status-online"></span>
-                <span>Direct Contact · Cairo, Egypt</span>
+          <!-- Right: Seif's Portrait Card -->
+          <div class="hidden lg:flex lg:col-span-4 hero-animate-2 justify-center lg:justify-end">
+            <div class="craft-card rounded-2xl overflow-hidden border border-hairline-strong max-w-[280px] sm:max-w-[320px] shadow-2xl relative group">
+              <div class="relative overflow-hidden aspect-[4/5] bg-surface-2">
+                <img src="seif_portrait.jpg" alt="Seif Walid" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/20 to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-lg bg-surface-1/90 backdrop-blur-md border border-hairline text-[11px] font-mono">
+                  <div class="flex items-center space-x-1.5 text-ink font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-online"></span>
+                    <span>Seif Walid</span>
+                  </div>
+                  <div class="text-[10px] text-ink-subtle mt-0.5">Websites · Shopify OS 2.0 · Automation</div>
+                </div>
               </div>
             </div>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-ink mb-4">
-            Have a website, Shopify store, or automation system to build? Let's talk.
-          </h2>
-          <p class="text-sm text-ink-muted leading-relaxed mb-8">
-            I work directly with technical founders, brand owners, and operations teams to launch custom websites, high-converting Shopify stores, and resilient automation pipelines.
-          </p>
+        </div>
 
-          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-            <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition shadow-lg shadow-emerald-950/40 flex items-center space-x-2 min-h-[44px]">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-              <span>Chat on WhatsApp (Direct) ⚡</span>
-            </a>
-            <a href="mailto:seif.walid.fathe@gmail.com" class="px-4 py-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-ink font-medium transition min-h-[44px] flex items-center">
-              Send Email Directly →
-            </a>
-            <a href="https://www.linkedin.com/in/seif-w-fathe" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-ink transition flex items-center space-x-1.5 min-h-[44px]">
-              <svg class="w-3.5 h-3.5 fill-current text-[#0a66c2]" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/seifwalidfathe-bot" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-ink transition flex items-center space-x-1.5 min-h-[44px]">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.instagram.com/seif.w.fathe/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-ink transition flex items-center space-x-1.5 min-h-[44px]">
-              <svg class="w-3.5 h-3.5 fill-current text-pink-400" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-              <span>Instagram</span>
-            </a>
-            <button onclick="copyEmail()" class="px-3.5 py-3 rounded-lg bg-surface-1 hover:bg-surface-2 border border-hairline text-ink-subtle hover:text-ink transition min-h-[44px]">
-              Copy Address
-            </button>
+        <!-- Core Services & Business Impact -->
+        <div id="services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-6 border-t border-hairline font-mono text-xs">
+          <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
+            <div class="text-linear text-[10px] uppercase font-bold mb-1">01 · Shopify Themes</div>
+            <div class="text-ink font-semibold mb-1">Higher Checkout Rates</div>
+            <div class="text-ink-subtle text-[11px]">Instant cart drawer and native local payments with zero app bloat.</div>
+          </div>
+          <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
+            <div class="text-linear text-[10px] uppercase font-bold mb-1">02 · Web Platforms</div>
+            <div class="text-ink font-semibold mb-1">Sub-Second Page Loads</div>
+            <div class="text-ink-subtle text-[11px]">Loads in &lt;1 second to stop ad bounces and route leads straight to WhatsApp.</div>
+          </div>
+          <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
+            <div class="text-linear text-[10px] uppercase font-bold mb-1">03 · Digital Identity</div>
+            <div class="text-ink font-semibold mb-1">Premium Brand Portfolios</div>
+            <div class="text-ink-subtle text-[11px]">Linear-tier designs and 3D scenes that build trust to close deals.</div>
+          </div>
+          <div class="p-3.5 rounded-lg border border-hairline bg-surface-1 hover:border-hairline-strong transition">
+            <div class="text-linear text-[10px] uppercase font-bold mb-1">04 · Automation</div>
+            <div class="text-ink font-semibold mb-1">15+ Hours Saved Weekly</div>
+            <div class="text-ink-subtle text-[11px]">Extracts leads, routes orders, and messages customers 24/7.</div>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- DEDICATED SECTIONS DIRECTORY (ZERO-SCROLL NAVIGATION) -->
+    <section class="py-10 px-4 sm:px-6 bg-surface-1/30">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[11px] font-mono text-ink-subtle uppercase tracking-wider">Explore Dedicated Pages</span>
+          <span class="text-[11px] font-mono text-ink-tertiary hidden sm:inline">Press ⌘K anywhere to jump</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+          <a href="work.html" class="craft-card p-4 rounded-xl border border-hairline hover:border-linear flex flex-col justify-between group min-h-[44px]">
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-linear font-bold mb-1.5">
+                <span>01 · WORK</span>
+                <span class="text-ink-subtle group-hover:text-ink transition">→</span>
+              </div>
+              <div class="text-sm font-sans font-semibold text-ink mb-1">7 Live Deployments</div>
+              <p class="text-[11px] text-ink-subtle font-sans">Shaghaf Shopify OS 2.0, Stampee, Dr. Aya, SubPulse, Scrapers, and 3D Commerce.</p>
+            </div>
+          </a>
+
+          <a href="lab.html" class="craft-card p-4 rounded-xl border border-hairline hover:border-linear flex flex-col justify-between group min-h-[44px]">
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-emerald-400 font-bold mb-1.5">
+                <span>02 · LAB</span>
+                <span class="text-ink-subtle group-hover:text-ink transition">→</span>
+              </div>
+              <div class="text-sm font-sans font-semibold text-ink mb-1">Simulator, Shell &amp; Cart</div>
+              <p class="text-[11px] text-ink-subtle font-sans">Run live pipeline workflows, test zsh commands, and try the InstaPay cart drawer.</p>
+            </div>
+          </a>
+
+          <a href="architecture.html" class="craft-card p-4 rounded-xl border border-hairline hover:border-linear flex flex-col justify-between group min-h-[44px]">
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-linear font-bold mb-1.5">
+                <span>03 · ARCHITECTURE</span>
+                <span class="text-ink-subtle group-hover:text-ink transition">→</span>
+              </div>
+              <div class="text-sm font-sans font-semibold text-ink mb-1">Stack, Rules &amp; Proof</div>
+              <p class="text-[11px] text-ink-subtle font-sans">Fault-tolerant engineering rules, active production stack, guarantees, and client outcomes.</p>
+            </div>
+          </a>
+
+          <a href="contact.html" class="craft-card p-4 rounded-xl border border-hairline hover:border-linear flex flex-col justify-between group min-h-[44px]">
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-status-online font-bold mb-1.5">
+                <span>04 · ESTIMATE &amp; CHAT</span>
+                <span class="text-ink-subtle group-hover:text-ink transition">→</span>
+              </div>
+              <div class="text-sm font-sans font-semibold text-ink mb-1">Scope &amp; Direct Contact</div>
+              <p class="text-[11px] text-ink-subtle font-sans">Calculate delivery timeline in 3 clicks and message Seif directly on WhatsApp.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
-  <footer class="py-10 px-4 sm:px-6 bg-canvas border-t border-hairline font-mono text-xs" dir="ltr">
+  <footer class="py-8 px-4 sm:px-6 bg-canvas border-t border-hairline font-mono text-xs" dir="ltr">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      
-      <!-- Brand & Copyright -->
       <div class="flex items-center space-x-3 text-ink-subtle">
         <span class="text-ink font-semibold">Seif Walid</span>
         <span class="text-hairline-strong">/</span>
@@ -1211,155 +321,27 @@
         <span class="text-ink-tertiary">Cairo, Egypt © 2026</span>
       </div>
 
-      <!-- Social Links (GitHub, LinkedIn, WhatsApp, Instagram) -->
       <div class="flex flex-wrap items-center gap-5 text-ink-subtle">
         <a href="https://github.com/seifwalidfathe-bot" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition flex items-center space-x-1.5" title="GitHub">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           <span>GitHub</span>
         </a>
-
         <a href="https://www.linkedin.com/in/seif-w-fathe" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition flex items-center space-x-1.5" title="LinkedIn">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           <span>LinkedIn</span>
         </a>
-
         <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition flex items-center space-x-1.5" title="WhatsApp (+201096711601)">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
           <span>WhatsApp</span>
         </a>
-
         <a href="https://www.instagram.com/seif.w.fathe/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition flex items-center space-x-1.5" title="Instagram">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           <span>Instagram</span>
         </a>
-
-        <a href="#projects" class="text-ink-subtle hover:text-ink transition ml-2">Back to top ↑</a>
+        <a href="work.html" class="text-linear hover:text-linear-hover transition ml-2">Next: Work →</a>
       </div>
-
     </div>
   </footer>
-
-  <!-- INTERACTIVE LIVE CART DRAWER & INSTAPAY DEMO -->
-  <div id="cartDrawerDemo" onclick="if(event.target===this) closeCartDrawerDemo()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-end sm:p-4">
-    <div class="w-full sm:max-w-md h-full sm:h-auto sm:max-h-[90vh] bg-surface-1 border border-hairline-strong sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-xs font-mono">
-      <!-- Drawer Header -->
-      <div class="p-4 border-b border-hairline flex items-center justify-between bg-surface-2">
-        <div class="flex items-center space-x-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-status-online animate-pulse"></span>
-          <span class="text-sm font-semibold text-ink font-sans">Live Cart Drawer (Interactive Demo)</span>
-        </div>
-        <button onclick="closeCartDrawerDemo()" class="w-8 h-8 rounded-lg bg-surface-3 hover:bg-surface-4 text-ink flex items-center justify-center transition min-h-[32px]">✕</button>
-      </div>
-
-      <!-- Shipping Progress Bar -->
-      <div class="px-4 py-2.5 bg-emerald-950/40 border-b border-emerald-900/40 text-emerald-300 text-[11px] flex items-center justify-between">
-        <span>Free shipping unlocked for orders over 1,000 EGP</span>
-        <span class="font-bold">100%</span>
-      </div>
-
-      <!-- Drawer Body: Cart Items -->
-      <div id="cartDemoItemsBody" class="p-4 overflow-y-auto space-y-4 flex-1">
-        <!-- Item 1 -->
-        <div class="flex items-center gap-3 bg-surface-2 p-3 rounded-xl border border-hairline">
-          <div class="w-14 h-14 rounded-lg bg-surface-3 flex items-center justify-center text-xl flex-shrink-0">💍</div>
-          <div class="flex-1 min-w-0">
-            <div class="text-xs font-semibold text-ink font-sans truncate">Shaghaf Classic Solitaire Ring (18K)</div>
-            <div class="text-[10px] text-ink-subtle">Size: 14 · Free Custom Engraving</div>
-            <div class="text-xs text-linear font-bold mt-1">1,450 EGP</div>
-          </div>
-          <div class="flex items-center border border-hairline rounded bg-surface-1 px-1 py-0.5 text-xs">
-            <button onclick="updateCartQty(-1)" aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center text-ink-subtle hover:text-ink transition">-</button>
-            <span id="cartDemoQty" class="text-ink font-bold px-2">1</span>
-            <button onclick="updateCartQty(1)" aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center text-ink-subtle hover:text-ink transition">+</button>
-          </div>
-        </div>
-
-        <!-- One-click Upsell -->
-        <div class="p-3 rounded-xl border border-dashed border-hairline-strong bg-surface-2/60 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-base flex-shrink-0">🎁</span>
-            <div class="text-[11px] truncate">
-              <span class="text-ink font-sans font-medium">Velvet Gift Packaging</span>
-              <span class="text-ink-subtle block font-mono text-[10px]">+120 EGP only</span>
-            </div>
-          </div>
-          <button onclick="toggleUpsellDemo(this)" class="px-2.5 py-1 rounded bg-surface-3 hover:bg-surface-4 text-ink text-[10px] font-medium border border-hairline flex-shrink-0 transition">
-            + Add to Cart
-          </button>
-        </div>
-
-        <!-- Trust Badges -->
-        <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-ink-subtle pt-2">
-          <div class="p-2 rounded bg-surface-2 border border-hairline">⚡ 1-Tap Order</div>
-          <div class="p-2 rounded bg-surface-2 border border-hairline">🔒 Secure Checkout</div>
-          <div class="p-2 rounded bg-surface-2 border border-hairline">📦 Inspect on Delivery</div>
-        </div>
-      </div>
-
-      <!-- Success Overlay State inside Drawer -->
-      <div id="cartDemoSuccessState" class="hidden p-6 flex-col items-center justify-center text-center space-y-4 flex-1">
-        <div class="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl shadow-xl shadow-emerald-950/40 animate-bounce">
-          ✓
-        </div>
-        <div>
-          <div class="text-base font-semibold text-ink font-sans" id="cartSuccessTitle">Order Simulated Successfully!</div>
-          <p class="text-xs text-ink-muted mt-1 leading-relaxed font-sans" id="cartSuccessDesc">
-            On your live store: the customer completes purchase in seconds without checkout redirect friction. Webhooks instantly dispatch WhatsApp alerts and sync order rows.
-          </p>
-        </div>
-        <div class="w-full pt-3 border-t border-hairline flex flex-col gap-2">
-          <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20tested%20your%20Cart%20Drawer%20and%20want%20this%20custom%20checkout%20for%20my%20store" target="_blank" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-center transition min-h-[44px] flex items-center justify-center">
-            Build This Cart Drawer for My Store ⚡
-          </a>
-          <button onclick="resetCartDrawerDemo()" class="w-full py-2 rounded-lg bg-surface-2 border border-hairline text-ink-subtle hover:text-ink transition text-[11px]">
-            Try Again
-          </button>
-        </div>
-      </div>
-
-      <!-- Drawer Footer: Checkout Actions -->
-      <div id="cartDemoFooter" class="p-4 border-t border-hairline bg-surface-2 space-y-2.5">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-ink-subtle">Order Total:</span>
-          <span id="cartDemoTotal" class="text-base font-bold text-ink font-sans">1,450 EGP</span>
-        </div>
-
-        <!-- 1-Click InstaPay Button -->
-        <button onclick="triggerDemoSuccess('InstaPay')" class="w-full py-3 px-4 rounded-xl bg-[#592d8e] hover:bg-[#6c37ad] text-white font-medium flex items-center justify-between shadow-lg shadow-purple-950/40 transition min-h-[46px]">
-          <span class="flex items-center space-x-2">
-            <span class="text-base">⚡</span>
-            <span class="font-sans font-semibold">Instant InstaPay Order</span>
-          </span>
-          <span class="text-[11px] opacity-90 font-mono">No card entry needed →</span>
-        </button>
-
-        <!-- 1-Click Mobile Wallet / COD -->
-        <button onclick="triggerDemoSuccess('Mobile Wallet')" class="w-full py-2.5 px-4 rounded-xl bg-surface-3 hover:bg-surface-4 text-ink border border-hairline font-medium flex items-center justify-between transition min-h-[44px]">
-          <span class="flex items-center space-x-2">
-            <span>📱</span>
-            <span class="font-sans">Vodafone Cash &amp; Mobile Wallets</span>
-          </span>
-          <span class="text-[10px] text-ink-subtle font-mono">Fast confirm</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- DETAIL MODAL FOR ARCHITECTURE NOTES -->
-  <div id="projectModal" onclick="if(event.target===this) closeProjectModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-xl bg-surface-2 border border-hairline-strong rounded-xl shadow-2xl p-6 font-mono text-xs">
-      <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
-        <h3 id="modalTitle" class="text-sm font-semibold text-ink">Architecture Blueprint</h3>
-        <button onclick="closeProjectModal()" class="text-ink-subtle hover:text-ink">✕ Close</button>
-      </div>
-      <div id="modalContent" class="text-ink-muted space-y-3 leading-relaxed">
-        <!-- Injected via JS -->
-      </div>
-      <div class="mt-6 pt-3 border-t border-hairline flex justify-end">
-        <button onclick="closeProjectModal()" class="px-3 py-1.5 rounded bg-surface-3 border border-hairline text-ink hover:bg-surface-4 transition">Dismiss</button>
-      </div>
-    </div>
-  </div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-50 px-4 py-2.5 rounded-lg border border-hairline-strong bg-surface-2 text-ink font-mono text-xs shadow-2xl hidden items-center space-x-2 transition-all transform duration-200">
@@ -1367,576 +349,7 @@
     <span id="toastMessage">Copied to clipboard</span>
   </div>
 
-  <!-- CLIENT SCRIPTS -->
-  <script>
-    function toggleMobileDrawer() {
-      const drawer = document.getElementById('mobileDrawer');
-      if (drawer.classList.contains('hidden')) {
-        drawer.classList.remove('hidden');
-        drawer.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      } else {
-        drawer.classList.add('hidden');
-        drawer.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-    }
-    // 1. Copy Email functionality
-    function copyEmail() {
-      const email = 'seif.walid.fathe@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        showToast('Email copied: ' + email);
-        const btn = document.getElementById('copyBtnText');
-        if (btn) {
-          btn.innerText = 'Copied!';
-          setTimeout(() => { btn.innerText = 'Copy Email'; }, 2000);
-        }
-      });
-    }
-
-    // 2. Toast alert
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMessage');
-      toastMsg.innerText = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3000);
-    }
-
-    // 3. Command Palette
-    function toggleCmdPalette() {
-      const palette = document.getElementById('cmdPalette');
-      if (palette.classList.contains('hidden')) {
-        palette.classList.remove('hidden');
-        palette.classList.add('flex');
-        document.getElementById('cmdInput').focus();
-      } else {
-        palette.classList.add('hidden');
-        palette.classList.remove('flex');
-      }
-    }
-
-    function navigateTo(hash) {
-      toggleCmdPalette();
-      window.location.hash = hash;
-    }
-
-    const cmdInputEl = document.getElementById('cmdInput');
-    if (cmdInputEl) {
-      cmdInputEl.addEventListener('input', (e) => {
-        const q = e.target.value.toLowerCase().trim();
-        const items = document.querySelectorAll('#cmdResults .cmd-item');
-        items.forEach(item => {
-          const text = item.innerText.toLowerCase();
-          item.style.display = (!q || text.includes(q)) ? 'flex' : 'none';
-        });
-      });
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        toggleCmdPalette();
-      }
-      if (e.key === 'Escape') {
-        const palette = document.getElementById('cmdPalette');
-        const modal = document.getElementById('projectModal');
-        const cartDrawer = document.getElementById('cartDrawerDemo');
-        const mobileDrawer = document.getElementById('mobileDrawer');
-        if (palette && !palette.classList.contains('hidden')) {
-          palette.classList.add('hidden');
-          palette.classList.remove('flex');
-        }
-        if (modal && !modal.classList.contains('hidden')) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-        if (cartDrawer && !cartDrawer.classList.contains('hidden')) {
-          closeCartDrawerDemo();
-        }
-        if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
-          toggleMobileDrawer();
-        }
-      }
-    });
-
-    // 4. Project Filters
-    function filterProjects(cat) {
-      const items = document.querySelectorAll('.project-item');
-      const buttons = document.querySelectorAll('.filter-btn');
-
-      buttons.forEach(b => {
-        if (b.getAttribute('data-filter') === cat) {
-          b.className = 'filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-hairline bg-surface-2 text-ink min-h-[44px] flex items-center';
-        } else {
-          b.className = 'filter-btn whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink min-h-[44px] flex items-center';
-        }
-      });
-
-      items.forEach(item => {
-        const itemCat = item.getAttribute('data-category');
-        if (cat === 'all' || itemCat.includes(cat)) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    }
-
-    // 5. Automation Simulator Logic
-    const workflows = {
-      scraper: {
-        steps: [
-          { title: "Proxy Pool Warmup", desc: "Rotating 4 residential nodes" },
-          { title: "Playwright Cluster", desc: "Headless viewport extraction" },
-          { title: "Parser & Deduplication", desc: "JSON schema validation" },
-          { title: "Postgres Ingestion", desc: "Indexed insert + webhook dispatch" }
-        ],
-        logs: [
-          "[00:00:01] Initializing rotating proxy pool (session hash: a8f912...)",
-          "[00:00:02] Injecting randomized navigator properties: Chrome/124.0 (Linux x86_64)",
-          "[00:00:03] Page query: 'Industrial machinery suppliers Cairo' -> 120 nodes found",
-          "[00:00:04] Cleaned 120 raw cards -> validated against Pydantic model",
-          "[00:00:05] Batch insert committed: 120 records written to postgres.leads (took 184ms)"
-        ]
-      },
-      bot: {
-        steps: [
-          { title: "Inbound Webhook", desc: "HMAC signature verified" },
-          { title: "Intent Classifier", desc: "LangChain router & token filter" },
-          { title: "Database Vector Search", desc: "Retrieving clinic service catalog" },
-          { title: "WhatsApp API Dispatch", desc: "Outbound payload delivery" }
-        ],
-        logs: [
-          "[00:00:01] POST /webhooks/whatsapp HTTP/1.1 200 OK (verified via SHA-256)",
-          "[00:00:02] Inbound text: 'Can I book a consultation with Dr. Aya tomorrow?'",
-          "[00:00:03] Querying appointment slots in Supabase calendar view...",
-          "[00:00:04] Found open slot: 14:00 UTC. Formatted WhatsApp reply message",
-          "[00:00:05] Delivered message via Meta Cloud API (latency: 342ms)"
-        ]
-      },
-      subpulse: {
-        steps: [
-          { title: "Cron Trigger", desc: "Daily midnight recurrence" },
-          { title: "Subscription Audit", desc: "Check upcoming charge deadlines" },
-          { title: "Cash Burn Projection", desc: "Aggregate 30-day runway impact" },
-          { title: "Alert Dispatch", desc: "Notify admin via Slack & Email" }
-        ],
-        logs: [
-          "[00:00:01] Scheduled cron trigger fired: audit_subscriptions()",
-          "[00:00:02] Scanning 34 active SaaS accounts across 3 departments...",
-          "[00:00:03] Flagged renewal: AWS reserved instances renew in 72 hours ($450.00)",
-          "[00:00:04] Generated spend summary payload with Stripe invoice link",
-          "[00:00:05] Dispatched webhook alert to operations channel (Status: 200 OK)"
-        ]
-      }
-    };
-
-    let activeWorkflow = 'scraper';
-
-    function setSimWorkflow(wf) {
-      activeWorkflow = wf;
-      ['scraper', 'bot', 'subpulse'].forEach(k => {
-        const tab = document.getElementById('tab-' + k);
-        if (k === wf) {
-          tab.className = 'whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-hairline bg-surface-2 text-ink font-medium transition min-h-[44px] flex items-center';
-        } else {
-          tab.className = 'whitespace-nowrap flex-shrink-0 px-3 py-2 rounded-lg border border-transparent text-ink-subtle hover:text-ink transition min-h-[44px] flex items-center';
-        }
-      });
-
-      const config = workflows[wf];
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById(`node-${i}-title`).innerText = config.steps[i-1].title;
-        document.getElementById(`node-${i}-desc`).innerText = config.steps[i-1].desc;
-        resetNode(i);
-      }
-      document.getElementById('simLogConsole').innerHTML = `<p class="text-ink-subtle">// Switched to ${wf} workflow. Click "Trigger Pipeline" to execute.</p>`;
-      document.getElementById('simExecutionTime').innerText = 'Idle (Ready)';
-    }
-
-    function resetNode(i) {
-      const node = document.getElementById(`node-${i}`);
-      const dot = document.getElementById(`node-${i}-status`);
-      node.className = 'p-3 rounded-lg border border-hairline bg-surface-2 transition duration-300';
-      dot.className = 'w-1.5 h-1.5 rounded-full bg-ink-tertiary';
-    }
-
-    function runSimulation() {
-      const runBtn = document.getElementById('runSimBtn');
-      runBtn.disabled = true;
-      runBtn.innerHTML = '<span>Processing...</span>';
-
-      const config = workflows[activeWorkflow];
-      const consoleEl = document.getElementById('simLogConsole');
-      consoleEl.innerHTML = '';
-
-      let step = 0;
-      const startTime = performance.now();
-
-      function nextStep() {
-        if (step < 4) {
-          const nodeIdx = step + 1;
-          const node = document.getElementById(`node-${nodeIdx}`);
-          const dot = document.getElementById(`node-${nodeIdx}-status`);
-
-          node.className = 'p-3 rounded-lg border border-linear bg-surface-3 transition duration-300 shadow-md shadow-linear/10';
-          dot.className = 'w-1.5 h-1.5 rounded-full bg-status-online animate-ping';
-
-          const logLine = document.createElement('p');
-          logLine.className = 'text-ink-muted';
-          logLine.innerText = config.logs[step];
-          consoleEl.appendChild(logLine);
-
-          step++;
-          setTimeout(nextStep, 500);
-        } else {
-          const totalMs = Math.round(performance.now() - startTime);
-          document.getElementById('simExecutionTime').innerText = `Finished in ${totalMs}ms (Success)`;
-          const finalLine = document.createElement('p');
-          finalLine.className = 'text-status-online font-semibold pt-1';
-          finalLine.innerText = `[SUCCESS] Pipeline executed with 0 errors across 4 micro-services.`;
-          consoleEl.appendChild(finalLine);
-
-          runBtn.disabled = false;
-          runBtn.innerHTML = '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Trigger Pipeline</span>';
-        }
-      }
-
-      nextStep();
-    }
-
-    // 6. Interactive Terminal Logic
-    const termInput = document.getElementById('termInput');
-    const termOutput = document.getElementById('termOutput');
-
-    const terminalCommands = {
-      help: () => `Available commands:
-  • <span class="text-linear">services</span>   : Summary of core engineering offerings
-  • <span class="text-linear">projects</span>   : List production engineering projects
-  • <span class="text-linear">stack</span>      : Show active tools and production runtimes
-  • <span class="text-linear">status</span>     : Query system health and availability
-  • <span class="text-linear">contact</span>    : Print direct email and communication handles
-  • <span class="text-linear">whoami</span>     : Summary of Seif Walid
-  • <span class="text-linear">clear</span>      : Clear the terminal screen`,
-
-      services: () => `Core Engineering Offerings:
-  1. Shopify OS 2.0 Themes &amp; E-Commerce:
-     Custom Liquid themes, zero-app bloat, sub-second LCP, instant slide-out cart drawer, and localized checkout (InstaPay, Vodafone Cash).
-  2. Custom High-Performance Websites:
-     Next.js &amp; Tailwind platforms, accessible mobile navigation, direct appointment/CRM routing, and 100% Core Web Vitals.
-  3. Brand Portfolios &amp; Showcases:
-     Linear/Stripe-tier design systems, interactive Three.js 3D WebGL scenes, and high-conversion client showcases.
-  4. Resilient Automation &amp; Backends:
-     Fault-tolerant n8n pipelines, stealth Playwright scrapers, and WhatsApp/Telegram CRM webhook bridges.`,
-      
-      projects: () => `Production Deployments:
-  1. Shaghaf Store Egypt [Shopify OS 2.0 · Liquid · InstaPay &amp; Wallets]
-  2. Stampee Loyalty Engine [React · TypeScript · Web Audio · Wallet Passes]
-  3. Google Maps Lead Scraper Kit [Playwright · Python · Postgres]
-  4. SubPulse SaaS Subscription Hub [Next.js · Supabase · Tailwind]
-  5. Dr. Aya Dergham Clinic Platform [Medical CRM · WhatsApp Gateway]
-  6. AETHER 3D Luxury Storefront [Three.js · WebGL · E-Commerce]
-  7. Virtual Fitting Room AI [Diffusion · Pose Estimation]`,
-
-      stack: () => `Runtimes &amp; Frameworks:
-  - E-Commerce : Shopify Online Store 2.0, Pure Liquid, InstaPay &amp; Wallets
-  - Web &amp; Apps  : Next.js, React, Tailwind CSS, TypeScript, HTML5
-  - 3D &amp; Audio : Three.js WebGL, Web Audio API synthesis
-  - Automation : n8n (Self-Hosted), Python Celery, Webhook brokers
-  - Scraping   : Playwright, BeautifulSoup, Residential Proxy Pools
-  - Backend    : Python FastAPI, Node.js, Express, PostgreSQL
-  - DevOps     : Docker, Linux VPS, GitHub Actions, Supabase`,
-
-      status: () => `System Telemetry:
-  - Engineer   : Seif Walid
-  - Location   : Cairo, Egypt (UTC+2)
-  - Focus      : Websites, Shopify OS 2.0 Themes, Portfolios &amp; Automation
-  - Contracts  : Open for high-impact web, e-commerce, and automation builds
-  - Response   : Typically under 24 hours via email or WhatsApp`,
-
-      contact: () => `Direct Communication:
-  - WhatsApp   : <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio" target="_blank" class="text-linear underline">+20 109 671 1601</a>
-  - Email      : <a href="mailto:seif.walid.fathe@gmail.com" class="text-linear underline">seif.walid.fathe@gmail.com</a>
-  - GitHub     : <a href="https://github.com/seifwalidfathe-bot" target="_blank" class="text-linear underline">github.com/seifwalidfathe-bot</a>`,
-
-      whoami: () => `Seif Walid · Full-Stack Web Developer &amp; Systems Builder.
-Specializing in high-converting websites, custom Shopify OS 2.0 themes, and fault-tolerant automation pipelines.`
-    };
-
-    termInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const val = termInput.value.trim().toLowerCase();
-        if (!val) return;
-        runCommand(val);
-        termInput.value = '';
-      }
-    });
-
-    function runCommand(cmd) {
-      const line = document.createElement('div');
-      line.className = 'pt-1';
-      line.innerHTML = `<span class="text-linear font-bold">➜</span> <span class="text-ink font-semibold">${cmd}</span>`;
-      termOutput.appendChild(line);
-
-      if (cmd === 'clear') {
-        termOutput.innerHTML = '';
-        return;
-      }
-
-      const handler = terminalCommands[cmd];
-      const resp = document.createElement('div');
-      resp.className = 'text-ink-muted pl-4 whitespace-pre-wrap leading-relaxed';
-      if (handler) {
-        resp.innerHTML = handler();
-      } else {
-        resp.innerHTML = `<span class="text-red-400">Command not found: '${cmd}'. Type 'help' for available commands.</span>`;
-      }
-      termOutput.appendChild(resp);
-      termOutput.scrollTop = termOutput.scrollHeight;
-    }
-
-    // 7. Project Modal Details
-    const modalDetails = {
-      shaghaf: {
-        title: "Architecture &amp; Performance: Shaghaf Store Shopify OS 2.0 Theme",
-        body: `<p><strong>Core Challenge:</strong> Standard commercial themes bundle heavy scripts and apps, creating laggy checkout pages that drop conversion rates in Egyptian e-commerce.</p>
-        <p><strong>Clean OS 2.0 Architecture:</strong></p>
-        <ul class="list-disc pl-4 space-y-1">
-          <li><strong>Zero App Dependency:</strong> Custom Liquid sections for cart drawer, size charts, countdown banners, and cross-sells with zero monthly app fees and zero third-party script bloat.</li>
-          <li><strong>Egyptian Payment Integration:</strong> Slide-out AJAX cart drawer features dedicated 1-click payment triggers for InstaPay IPA accounts and Vodafone Cash/Smart Wallets.</li>
-          <li><strong>Sub-Second Loading Performance:</strong> Scored 98/100 on Google Lighthouse mobile with preloaded fonts, inline critical CSS, and lazy-loaded image pipelines.</li>
-          <li><strong>Automated E2E Testing Suite:</strong> Verified across 23 core features using a native Node.js offline test harness ensuring zero regression across all Shopify templates.</li>
-        </ul>`
-      },
-      stampee: {
-        title: "Architecture & Defensive Model: Stampee Loyalty Platform",
-        body: `<p><strong>Core Challenge:</strong> Traditional punch cards get lost or forged, while SaaS apps (like Stamp Me or Monaasba) add checkout friction and high monthly subscription lock-in.</p>
-        <p><strong>Defensive Technical Architecture:</strong></p>
-        <ul class="list-disc pl-4 space-y-1">
-          <li><strong>Zero App Friction:</strong> Web PWA pass stored in client browser with Apple Wallet (.pkpass) and Google Wallet integration.</li>
-          <li><strong>Physical Feel Engine:</strong> Custom Web Audio API synthesizer modeling mechanical rubber stamp impact and paper click friction with haptic vibration feedback.</li>
-          <li><strong>Anti-Fraud Protection:</strong> Expiring HMAC signed QR tokens and cashier PIN protection preventing unauthorized stamp additions.</li>
-          <li><strong>Digital Pager &amp; Gamification:</strong> Replaces expensive hardware pagers with web audio vibrating buzzers and interactive 'Fill The Cup' physics mini-game while brewing.</li>
-          <li><strong>High-Speed POS:</strong> Sub-3-second counter terminal with one-tap +1 stamp and instant reward redemption.</li>
-        </ul>`
-      },
-      scraper: {
-        title: "Architecture: Google Maps Lead Scraper Kit",
-        body: `<p><strong>Core Challenge:</strong> Standard scraping libraries get detected within 50 requests due to browser canvas fingerprinting, TLS fingerprints, and aggressive IP rate limiting on Google Maps.</p>
-        <p><strong>Technical Solution:</strong></p>
-        <ul class="list-disc pl-4 space-y-1">
-          <li>Playwright headless instances running with customized user-agent strings and randomized mouse trajectory curves.</li>
-          <li>Residential proxy pool balancing queries with automatic exponential backoff retry logic.</li>
-          <li>Stream parser converting raw DOM nodes into structured Pydantic schemas before bulk upsert into PostgreSQL.</li>
-        </ul>
-        <p><strong>Result:</strong> Able to crawl 10,000+ businesses per session with 0 IP bans.</p>`
-      },
-      subpulse: {
-        title: "Architecture: SubPulse SaaS Tracker",
-        body: `<p><strong>Core Challenge:</strong> Teams regularly lose track of recurring annual software renewals, resulting in unexpected card charges.</p>
-        <p><strong>Technical Solution:</strong></p>
-        <ul class="list-disc pl-4 space-y-1">
-          <li>Next.js App Router with Server-Side Rendering for fast data loads (&lt;150ms).</li>
-          <li>Supabase database utilizing Row Level Security (RLS) policies to protect company subscription data.</li>
-          <li>Asynchronous cron job querying renewals and dispatching formatted Telegram / Slack webhook alerts 3 days prior to charge date.</li>
-        </ul>`
-      },
-      draya: {
-        title: "Case Study: Dr. Aya Dergham Platform",
-        body: `<p><strong>Core Challenge:</strong> Clinic visitors need frictionless booking with direct WhatsApp communication without losing lead source attribution.</p>
-        <p><strong>Technical Solution:</strong></p>
-        <ul class="list-disc pl-4 space-y-1">
-          <li>Custom client UI built with performance-first assets scoring 100 on Core Web Vitals.</li>
-          <li>Client-side validation formatting patient inquiries and automatically injecting procedure tags into the WhatsApp conversation URL.</li>
-          <li>Fallback webhook logging lead metadata to clinic tracking sheets in real time.</li>
-        </ul>`
-      },
-      aether: {
-        title: "Technical Spec: AETHER™ 3D Storefront",
-        body: `<p>Three.js WebGL canvas utilizing customized physically-based materials (PBR) and procedural studio lighting. Features optimized asset loading with progressive detail scaling to maintain steady 60fps frame rates across mobile devices.</p>`
-      },
-      fitting: {
-        title: "Pipeline Architecture: Virtual Fitting Room AI",
-        body: `<p>Distributed inference pipeline integrating OpenPose body landmark estimation with an image-to-image diffusion model. Asynchronous Celery workers manage GPU compute queues, delivering realistic garment drape previews in under 4 seconds.</p>`
-      }
-    };
-
-    function openProjectModal(key) {
-      const data = modalDetails[key];
-      if (!data) return;
-      document.getElementById('modalTitle').innerText = data.title;
-      document.getElementById('modalContent').innerHTML = data.body;
-      const modal = document.getElementById('projectModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('projectModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // CART DRAWER DEMO
-    let cartQty = 1;
-    let upsellAdded = false;
-
-    function openCartDrawerDemo() {
-      resetCartDrawerDemo();
-      const drawer = document.getElementById('cartDrawerDemo');
-      if (drawer) {
-        drawer.classList.remove('hidden');
-        drawer.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeCartDrawerDemo() {
-      const drawer = document.getElementById('cartDrawerDemo');
-      if (drawer) {
-        drawer.classList.add('hidden');
-        drawer.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function updateCartTotal() {
-      const qtyEl = document.getElementById('cartDemoQty');
-      const totalEl = document.getElementById('cartDemoTotal');
-      const total = (cartQty * 1450) + (upsellAdded ? 120 : 0);
-      if (qtyEl) qtyEl.innerText = String(cartQty);
-      if (totalEl) totalEl.innerText = total.toLocaleString('en-US') + ' EGP';
-    }
-
-    function updateCartQty(delta) {
-      cartQty = Math.max(1, Math.min(10, cartQty + delta));
-      updateCartTotal();
-    }
-
-    function toggleUpsellDemo(btn) {
-      upsellAdded = !upsellAdded;
-      if (upsellAdded) {
-        btn.innerText = '✓ Added to Cart';
-        btn.className = 'px-2.5 py-1 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800 text-[10px] font-medium flex-shrink-0';
-      } else {
-        btn.innerText = '+ Add to Cart';
-        btn.className = 'px-2.5 py-1 rounded bg-surface-3 hover:bg-surface-4 text-ink text-[10px] font-medium border border-hairline flex-shrink-0 transition';
-      }
-      updateCartTotal();
-    }
-
-    function triggerDemoSuccess(method) {
-      const itemsBody = document.getElementById('cartDemoItemsBody');
-      const footer = document.getElementById('cartDemoFooter');
-      const successState = document.getElementById('cartDemoSuccessState');
-      const title = document.getElementById('cartSuccessTitle');
-
-      if (itemsBody) itemsBody.classList.add('hidden');
-      if (footer) footer.classList.add('hidden');
-      if (successState) {
-        successState.classList.remove('hidden');
-        successState.classList.add('flex');
-      }
-      if (title) {
-        title.innerText = `Order Simulated via ${method}!`;
-      }
-    }
-
-    function resetCartDrawerDemo() {
-      const itemsBody = document.getElementById('cartDemoItemsBody');
-      const footer = document.getElementById('cartDemoFooter');
-      const successState = document.getElementById('cartDemoSuccessState');
-      if (itemsBody) itemsBody.classList.remove('hidden');
-      if (footer) footer.classList.remove('hidden');
-      if (successState) {
-        successState.classList.add('hidden');
-        successState.classList.remove('flex');
-      }
-    }
-
-    // PROJECT SCOPE ESTIMATOR
-    let currentEstType = 'shopify';
-    const estTypeConfigs = {
-      shopify: { name: 'Shopify OS 2.0 Theme', baseDays: 5 },
-      website: { name: 'Custom Web App (Next.js)', baseDays: 4 },
-      portfolio: { name: 'High-Craft Brand Portfolio', baseDays: 3 },
-      automation: { name: 'Automation & Scrapers', baseDays: 3 }
-    };
-
-    function setEstimatorType(type, btn) {
-      currentEstType = type;
-      document.querySelectorAll('.est-type-btn').forEach(b => {
-        b.className = 'est-type-btn p-3 rounded-lg border border-hairline bg-surface-1 text-ink-muted text-left min-h-[44px] transition';
-      });
-      if (btn) {
-        btn.className = 'est-type-btn p-3 rounded-lg border border-linear bg-linear/10 text-white font-medium text-left min-h-[44px] transition';
-      }
-      updateEstimatorSummary();
-    }
-
-    function updateEstimatorSummary() {
-      const cfg = estTypeConfigs[currentEstType] || estTypeConfigs.shopify;
-      let days = cfg.baseDays;
-      const selectedFeats = [];
-      
-      if (document.getElementById('feat-cart')?.checked) { selectedFeats.push('Cart Drawer'); }
-      if (document.getElementById('feat-instapay')?.checked) { selectedFeats.push('InstaPay'); }
-      if (document.getElementById('feat-whatsapp')?.checked) { selectedFeats.push('WhatsApp Sync'); }
-      if (document.getElementById('feat-bilingual')?.checked) { selectedFeats.push('Bilingual (LTR/RTL)'); days += 2; }
-      if (document.getElementById('feat-speed')?.checked) { selectedFeats.push('95+ Mobile Speed'); }
-      if (document.getElementById('feat-urgent')?.checked) { days = Math.max(2, Math.round(days * 0.65)); }
-
-      const summaryEl = document.getElementById('estSummaryText');
-      const btnEl = document.getElementById('estWhatsappBtn');
-
-      const summary = `${cfg.name} (${selectedFeats.slice(0, 3).join(' + ')}${selectedFeats.length > 3 ? '...' : ''}) · Delivery in ${days} to ${days + 2} business days`;
-      if (summaryEl) summaryEl.innerText = summary;
-
-      const rawText = `Hello Seif, I calculated my project scope on your portfolio:\n- Type: ${cfg.name}\n- Additions: ${selectedFeats.join(', ')}\n- Timeline: ${days}-${days + 2} business days.\nI'd like to discuss contract details and timeline to start.${window.__adTrackerTag || ''}`;
-      if (btnEl) {
-        btnEl.href = `https://wa.me/201096711601?text=${encodeURIComponent(rawText)}`;
-      }
-    }
-
-    // AUTO UTM & AD CAMPAIGN TRACKER FOR WHATSAPP
-    window.__adTrackerTag = '';
-    function initAdTracker() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const utmSource = params.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : null);
-        const utmCampaign = params.get('utm_campaign');
-        const fbclid = params.get('fbclid');
-        const gclid = params.get('gclid');
-
-        if (!utmSource && !utmCampaign && !fbclid && !gclid) return;
-
-        let leadSource = utmSource || (fbclid ? 'facebook-ad' : (gclid ? 'google-ad' : 'ad-traffic'));
-        window.__adTrackerTag = ` [Source: ${leadSource}${utmCampaign ? ' | Campaign: ' + utmCampaign : ''}]`;
-
-        document.querySelectorAll('a[href*="wa.me/201096711601"]').forEach(link => {
-          if (link.id === 'estWhatsappBtn') return;
-          let href = link.getAttribute('href');
-          if (href && !href.includes('Source:')) {
-            link.setAttribute('href', href + encodeURIComponent(window.__adTrackerTag));
-          }
-        });
-        updateEstimatorSummary();
-      } catch (e) {
-        // Graceful degradation
-      }
-    }
-
-    // Initialize on load
-    window.addEventListener('DOMContentLoaded', () => {
-      initAdTracker();
-    });
-  </script>
-  <!-- STICKY MOBILE ACTION BAR (CONVERSION ENGINE FOR AD TRAFFIC) -->
+  <!-- STICKY MOBILE ACTION BAR -->
   <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-surface-1/95 backdrop-blur-md border-t border-hairline p-2.5 px-4 flex items-center justify-between gap-2.5 shadow-2xl pb-[max(0.625rem,env(safe-area-inset-bottom))]">
     <a href="https://wa.me/201096711601?text=Hello%20Seif,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" target="_blank" class="flex-1 min-h-[46px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs flex items-center justify-center space-x-2 shadow-md shadow-emerald-950/40">
       <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -1946,5 +359,7 @@ Specializing in high-converting websites, custom Shopify OS 2.0 themes, and faul
       <svg class="w-4 h-4 text-ink-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
     </a>
   </div>
+
+  <script src="assets/app.js"></script>
 </body>
 </html>
